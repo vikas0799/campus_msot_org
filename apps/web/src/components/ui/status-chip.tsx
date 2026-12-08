@@ -125,7 +125,7 @@ export function StatusChip({ tone, children, icon, size = "md", className }: Sta
     <span
       data-tone={tone}
       className={cn(
-        "inline-flex max-w-full items-center gap-1.5 rounded-full border font-medium",
+        "inline-flex max-w-full items-center gap-1.5 rounded-control border font-medium",
         size === "sm" ? "px-2 py-0.5 text-xs" : "px-2.5 py-0.5 text-sm",
         config.classes.fg,
         config.classes.bg,

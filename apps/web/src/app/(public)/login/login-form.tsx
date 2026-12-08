@@ -35,10 +35,10 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
         error={fieldError(state, "password")}
       />
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-        <Link href="/forgot-password" className="text-accent-text underline">
+        <Link href="/forgot-password" className="text-text-muted hover:text-foreground">
           Forgot password?
         </Link>
-        <Link href="/activate" className="text-accent-text underline">
+        <Link href="/activate" className="text-accent-text hover:underline">
           Activate student account
         </Link>
       </div>

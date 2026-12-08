@@ -4,9 +4,11 @@ export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md";
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: "bg-primary-solid text-on-primary hover:bg-primary-solid-hover",
-  secondary: "border border-border-strong bg-surface text-foreground hover:bg-surface-sunken",
-  ghost: "text-foreground hover:bg-surface-sunken",
+  primary:
+    "bg-primary-solid text-on-primary shadow-raised hover:bg-primary-solid-hover",
+  secondary:
+    "border border-border-subtle bg-surface-raised text-foreground hover:border-border-strong hover:bg-surface-sunken",
+  ghost: "text-text-muted hover:bg-surface-raised hover:text-foreground",
   danger: "bg-danger-solid text-on-danger hover:brightness-90",
 };
 

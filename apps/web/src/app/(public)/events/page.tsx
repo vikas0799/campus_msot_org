@@ -40,8 +40,11 @@ export default async function PublicEventsPage({
 
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-8 py-6">
-      <header className="space-y-2">
-        <h1 className="text-3xl font-semibold">Public events</h1>
+      <header className="resend-dot-grid space-y-2 rounded-card border border-border-subtle bg-card-bg p-6">
+        <p className="font-mono text-xs font-medium tracking-wider text-accent-text uppercase">
+          Mirai School of Technology
+        </p>
+        <h1 className="text-3xl font-semibold tracking-tight">Public events</h1>
         <p className="max-w-prose text-sm text-text-muted">
           Open webinars, contests, and public programmes. Campus-only events are available to
           signed-in students inside the Member portal.
@@ -75,8 +78,12 @@ export default async function PublicEventsPage({
       </nav>
 
       {events.length === 0 ? (
-        <section className="rounded-card border border-border-subtle bg-card-bg p-6">
-          <p className="text-sm text-text-muted">
+        <section className="resend-dot-grid flex flex-col items-center justify-center gap-2 rounded-card border border-border-subtle bg-card-bg px-6 py-12 text-center">
+          <div className="resend-icon-badge inline-flex size-10 items-center justify-center rounded-control border border-border-subtle bg-surface-raised font-mono text-xs font-semibold text-text-muted">
+            00
+          </div>
+          <p className="text-sm font-medium text-foreground">No public events right now</p>
+          <p className="max-w-md text-xs text-text-muted">
             No public events match this filter right now. Check back soon for upcoming webinars and
             programmes.
           </p>

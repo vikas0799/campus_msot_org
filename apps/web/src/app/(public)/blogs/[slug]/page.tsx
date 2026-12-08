@@ -50,7 +50,7 @@ export default async function PublicBlogDetailPage({ params }: Props) {
   return (
     <article className="mx-auto flex max-w-3xl flex-col gap-6 py-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link href="/blogs" className="text-sm text-accent-text underline">
+        <Link href="/blogs" className="text-sm text-text-muted hover:text-foreground">
           ← Back to Blogs
         </Link>
 
@@ -69,20 +69,36 @@ export default async function PublicBlogDetailPage({ params }: Props) {
         ) : null}
       </div>
 
-      <header className="space-y-4 border-b border-border-subtle pb-6">
-        <div className="flex flex-wrap items-center gap-2 text-sm text-text-muted">
-          <span className="font-medium text-foreground">{post.author.name}</span>
-          {post.author.isVerified ? (
-            <StatusChip tone="success" size="sm">
-              Verified
-            </StatusChip>
-          ) : null}
-          <span aria-hidden="true">·</span>
-          <time dateTime={post.createdAt.toISOString()}>{formatPublishDate(post.createdAt)}</time>
-        </div>
-
+      <header className="resend-dot-grid space-y-5 rounded-card border border-border-subtle bg-card-bg p-6">
         <h1 className="text-3xl font-semibold tracking-tight">{post.title}</h1>
         <p className="text-base text-text-muted">{post.excerpt}</p>
+
+        <dl className="grid gap-4 border-t border-border-subtle pt-4 sm:grid-cols-3">
+          <div className="space-y-1">
+            <dt className="font-mono text-xs uppercase tracking-wider text-text-muted">Author</dt>
+            <dd className="text-sm font-medium text-foreground">{post.author.name}</dd>
+          </div>
+          <div className="space-y-1">
+            <dt className="font-mono text-xs uppercase tracking-wider text-text-muted">Status</dt>
+            <dd>
+              {post.author.isVerified ? (
+                <StatusChip tone="success" size="sm">
+                  Verified
+                </StatusChip>
+              ) : (
+                <StatusChip tone="neutral" size="sm">
+                  Member
+                </StatusChip>
+              )}
+            </dd>
+          </div>
+          <div className="space-y-1">
+            <dt className="font-mono text-xs uppercase tracking-wider text-text-muted">Published</dt>
+            <dd className="font-mono text-sm text-foreground">
+              <time dateTime={post.createdAt.toISOString()}>{formatPublishDate(post.createdAt)}</time>
+            </dd>
+          </div>
+        </dl>
 
         {post.tags.length > 0 ? (
           <div className="flex flex-wrap gap-1.5">

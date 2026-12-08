@@ -247,7 +247,7 @@ export function DataTable<TData extends RowData>({
                 aria-busy={loading || undefined}
                 className="w-full border-collapse text-sm"
               >
-                <thead className="sticky top-0 z-10 bg-surface-sunken">
+                <thead className="sticky top-0 z-10 bg-surface-raised">
                   <tr>
                     {table.getVisibleLeafColumns().map((column) => {
                       const config = byId.get(column.id);
@@ -265,7 +265,7 @@ export function DataTable<TData extends RowData>({
                                 : undefined
                           }
                           className={cn(
-                            "border-b border-border-subtle px-3 py-2 font-semibold whitespace-nowrap text-foreground",
+                            "border-b border-border-subtle px-3 py-2.5 font-mono text-xs font-semibold tracking-wider uppercase whitespace-nowrap text-text-muted",
                             config.align === "end" ? "text-right" : "text-left",
                           )}
                         >

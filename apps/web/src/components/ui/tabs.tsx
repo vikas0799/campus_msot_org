@@ -19,7 +19,10 @@ export function TabsList({
 }: ComponentProps<typeof TabsPrimitive.List> & { "aria-label": string }) {
   return (
     <TabsPrimitive.List
-      className={cn("flex gap-1 overflow-x-auto border-b border-border-subtle", className)}
+      className={cn(
+        "inline-flex max-w-full gap-1 overflow-x-auto rounded-card border border-border-subtle bg-surface-sunken p-1",
+        className,
+      )}
       {...props}
     />
   );
@@ -29,8 +32,8 @@ export function TabsTrigger({ className, ...props }: ComponentProps<typeof TabsP
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        "-mb-px border-b-2 border-transparent px-3 py-2 text-sm font-medium whitespace-nowrap text-text-muted hover:text-foreground",
-        "data-[state=active]:border-accent-text data-[state=active]:font-semibold data-[state=active]:text-foreground",
+        "rounded-control px-3 py-1.5 text-sm font-medium whitespace-nowrap text-text-muted hover:text-foreground",
+        "data-[state=active]:bg-surface-raised data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-raised",
         "disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}

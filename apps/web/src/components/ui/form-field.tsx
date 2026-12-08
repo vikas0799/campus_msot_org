@@ -118,7 +118,8 @@ export function FormField({
 
 /** Shared look for text-like controls. Invalid state adds a danger border, never colour alone. */
 export const controlClasses = cn(
-  "w-full rounded-control border border-border-strong bg-surface px-3 py-2 text-base text-foreground sm:text-sm",
+  "w-full rounded-control border border-border-subtle bg-surface px-3 py-2 text-base text-foreground sm:text-sm",
+  "hover:border-border-strong focus:border-focus-ring focus:outline-none",
   "placeholder:text-text-muted disabled:cursor-not-allowed disabled:opacity-60",
   "aria-invalid:border-2 aria-invalid:border-danger-border",
 );

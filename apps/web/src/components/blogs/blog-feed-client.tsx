@@ -67,7 +67,7 @@ export function BlogFeedClient({ posts, canCreate }: BlogFeedClientProps) {
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search articles by title, author, or tag..."
-            className="w-full rounded-control border border-border-subtle bg-surface px-3 py-2 text-sm text-foreground placeholder:text-text-muted focus:border-border-strong focus:outline-none"
+            className="w-full rounded-control border border-border-subtle bg-surface-raised px-3.5 py-2 text-sm text-foreground placeholder:text-text-muted hover:border-border-strong focus:border-focus-ring focus:outline-none"
           />
         </div>
         {canCreate ? (
@@ -108,11 +108,17 @@ export function BlogFeedClient({ posts, canCreate }: BlogFeedClientProps) {
       ) : null}
 
       {filteredPosts.length === 0 ? (
-        <section className="rounded-card border border-border-subtle bg-card-bg p-6">
-          <p className="text-sm text-text-muted">
+        <section className="resend-dot-grid flex flex-col items-center justify-center gap-3 rounded-card border border-border-subtle bg-card-bg px-6 py-12 text-center">
+          <div className="resend-icon-badge inline-flex size-10 items-center justify-center rounded-control border border-border-subtle bg-surface-raised font-mono text-xs font-semibold text-text-muted">
+            00
+          </div>
+          <p className="text-sm font-medium text-foreground">
+            {posts.length === 0 ? "No blog posts yet" : "No matching blog posts"}
+          </p>
+          <p className="max-w-md text-xs text-text-muted">
             {posts.length === 0
-              ? "No blog posts have been published yet."
-              : "No blog posts match your search or tag filter."}
+              ? "Verified students and mentors can publish engineering notes and campus stories here."
+              : "Try adjusting your search query or clearing the active tag filter."}
           </p>
         </section>
       ) : (
@@ -120,10 +126,10 @@ export function BlogFeedClient({ posts, canCreate }: BlogFeedClientProps) {
           {filteredPosts.map((post) => (
             <li
               key={post.id}
-              className="flex flex-col justify-between gap-4 rounded-card border border-border-subtle bg-card-bg p-5"
+              className="flex flex-col justify-between gap-4 rounded-card border border-border-subtle bg-card-bg p-5 transition-colors hover:border-border-strong"
             >
               <div className="space-y-2.5">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-text-muted">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-text-muted">
                   <span className="font-medium text-foreground">{post.author.name}</span>
                   {post.author.isVerified ? (
                     <StatusChip tone="success" size="sm">
@@ -136,10 +142,10 @@ export function BlogFeedClient({ posts, canCreate }: BlogFeedClientProps) {
                   </time>
                 </div>
 
-                <h2 className="text-lg font-semibold leading-snug">
+                <h2 className="text-xl font-semibold leading-snug">
                   <Link
                     href={`/blogs/${encodeURIComponent(post.slug)}`}
-                    className="hover:text-accent-text hover:underline"
+                    className="hover:text-accent-text"
                   >
                     {post.title}
                   </Link>

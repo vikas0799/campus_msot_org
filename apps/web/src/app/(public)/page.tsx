@@ -24,18 +24,26 @@ export default async function HomePage() {
   ]);
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-8 py-6">
+    <div className="mx-auto flex max-w-4xl flex-col gap-8 py-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm font-medium text-text-muted">Mirai School of Technology</p>
+        <p className="font-mono text-xs tracking-wider uppercase text-text-muted">
+          Mirai School of Technology
+        </p>
         <ThemeToggle />
       </div>
 
-      <section className="flex flex-col gap-4">
-        <h1 className="text-3xl font-semibold sm:text-4xl">Campus MSOT</h1>
-        <p className="max-w-prose text-base text-text-muted">
-          Students track their coding, open-source work and placement readiness here, and find
-          opportunities open to their campus. Campus teams and Mirai HQ use it to run each campus.
-        </p>
+      <section className="resend-dot-grid relative flex flex-col gap-5 rounded-card border border-border-subtle bg-card-bg p-6 sm:p-8">
+        <div className="flex flex-col gap-3">
+          <div className="resend-icon-badge inline-flex size-12 items-center justify-center rounded-card border border-border-subtle bg-surface-raised text-foreground">
+            <span className="font-mono text-sm font-semibold tracking-tight">CM</span>
+          </div>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Campus MSOT</h1>
+          <p className="max-w-prose text-base text-text-muted">
+            Students track their coding, open-source work and placement readiness here, and find
+            opportunities open to their campus. Campus teams and Mirai HQ use it to run each
+            campus.
+          </p>
+        </div>
 
         {session ? (
           <section
@@ -63,9 +71,9 @@ export default async function HomePage() {
           </section>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="flex flex-col justify-between gap-3 rounded-card border border-border-subtle bg-card-bg p-5">
+            <div className="flex flex-col justify-between gap-4 rounded-card border border-border-subtle bg-surface-raised p-5 transition-colors hover:border-border-strong">
               <div className="flex flex-col gap-1.5">
-                <h2 className="text-lg font-semibold">Student sign-in</h2>
+                <h2 className="text-xl font-semibold">Student sign-in</h2>
                 <p className="text-sm text-text-muted">
                   Already activated your Mirai account? Sign in with your campus credentials.
                 </p>
@@ -77,9 +85,9 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between gap-3 rounded-card border border-border-subtle bg-card-bg p-5">
+            <div className="flex flex-col justify-between gap-4 rounded-card border border-border-subtle bg-surface-raised p-5 transition-colors hover:border-border-strong">
               <div className="flex flex-col gap-1.5">
-                <h2 className="text-lg font-semibold">Activate your account</h2>
+                <h2 className="text-xl font-semibold">Activate your account</h2>
                 <p className="text-sm text-text-muted">
                   Invited on a Mirai student roster? Verify your email and roll number to activate
                   your account.
@@ -95,9 +103,9 @@ export default async function HomePage() {
         )}
       </section>
 
-      <section className="flex flex-col gap-3 rounded-card border border-border-subtle bg-card-bg p-5">
+      <section className="flex flex-col gap-3 rounded-card border border-border-subtle bg-card-bg p-6 transition-colors hover:border-border-strong">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg font-semibold">Interview Practice</h2>
+          <h2 className="text-xl font-semibold">Interview Practice</h2>
           <StatusChip tone="neutral" size="sm">
             Preview
           </StatusChip>
@@ -133,8 +141,11 @@ export default async function HomePage() {
                 </div>
                 <div className="text-sm">
                   {card.link.startsWith("/") ? (
-                    <Link href={card.link} className="font-medium text-accent-text underline">
-                      Read more
+                    <Link
+                      href={card.link}
+                      className="font-medium text-accent-text hover:underline"
+                    >
+                      Read more →
                     </Link>
                   ) : (
                     <SafeExternalLink href={card.link}>Read more</SafeExternalLink>

@@ -6,7 +6,6 @@ import {
   HACKATHON_PLATFORM_SOURCES,
 } from "../_components/hackathon-feeds";
 import { getInitialHackathons } from "../_components/sample-hackathons";
-
 import { HackathonsExplorer } from "./hackathons-explorer";
 
 export const dynamic = "force-dynamic";
