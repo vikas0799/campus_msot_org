@@ -31,7 +31,7 @@ async function themeAtBody(page: Page) {
   );
 }
 
-const DARK_BG = "rgb(9, 13, 22)";
+const DARK_BG = "rgb(10, 10, 10)";
 const LIGHT_BG = "rgb(255, 255, 255)";
 
 test.describe("theme", () => {

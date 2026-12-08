@@ -238,7 +238,7 @@ export function OpportunityList({
           <Link
             key={slug}
             aria-current={categoryPath === slug ? "page" : undefined}
-            className="rounded-full border px-3 py-2 text-sm aria-[current=page]:bg-primary-solid aria-[current=page]:text-white"
+            className="rounded-full border px-3 py-2 text-sm aria-[current=page]:bg-primary-solid aria-[current=page]:text-on-primary"
             href={`/app/opportunities/${slug}`}
           >
             {label}
@@ -326,7 +326,7 @@ export function OpportunityDetail({
       <div className="flex flex-wrap items-center gap-3">
         <SafeExternalLink
           href={item.applyUrl}
-          className="rounded-md bg-primary-solid px-4 py-2 text-white"
+          className="rounded-md bg-primary-solid px-4 py-2 text-on-primary"
         >
           Apply
         </SafeExternalLink>

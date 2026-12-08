@@ -152,7 +152,7 @@ async function scan(page: Page, key: string, role: string): Promise<void> {
     else await expect(page.locator("html")).not.toHaveClass(/\bdark\b/);
     await expect(page.locator("body")).toHaveCSS(
       "background-color",
-      theme === "dark" ? "rgb(9, 13, 22)" : "rgb(255, 255, 255)",
+      theme === "dark" ? "rgb(10, 10, 10)" : "rgb(255, 255, 255)",
     );
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])

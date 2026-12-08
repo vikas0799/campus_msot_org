@@ -59,12 +59,12 @@ function wrapHtmlEmail(title: string, bodyHtml: string): string {
     '<meta charset="utf-8" />',
     `<title>${escapeHtml(title)}</title>`,
     "</head>",
-    '<body style="margin:0;padding:24px;background-color:#f8fafc;color:#0f172a;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;">',
-    '<div style="max-width:560px;margin:0 auto;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:24px;">',
-    '<p style="margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#4f46e5;">Campus MSOT</p>',
+    '<body style="margin:0;padding:24px;background-color:#fafafa;color:#0a0a0a;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;">',
+    '<div style="max-width:560px;margin:0 auto;background-color:#ffffff;border:1px solid #e8e8e8;border-radius:10px;padding:24px;">',
+    '<p style="margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#171717;">Campus MSOT</p>',
     bodyHtml,
-    '<hr style="margin:24px 0 16px;border:none;border-top:1px solid #e2e8f0;" />',
-    '<p style="margin:0;font-size:12px;color:#64748b;">Campus MSOT · Mirai School of Technology</p>',
+    '<hr style="margin:24px 0 16px;border:none;border-top:1px solid #e8e8e8;" />',
+    '<p style="margin:0;font-size:12px;color:#636363;">Campus MSOT · Mirai School of Technology</p>',
     "</div>",
     "</body>",
     "</html>",
@@ -102,13 +102,13 @@ export function passwordResetTemplate(input: PasswordResetTemplateInput): MailTe
 
   const safeHref = escapeHtml(input.resetUrl);
   const bodyHtml = [
-    `<h1 style="margin:0 0 16px;font-size:20px;line-height:1.3;color:#0f172a;">Reset your password</h1>`,
+    `<h1 style="margin:0 0 16px;font-size:20px;line-height:1.3;color:#0a0a0a;">Reset your password</h1>`,
     `<p style="margin:0 0 12px;font-size:14px;">${escapeHtml(hello)}</p>`,
     `<p style="margin:0 0 16px;font-size:14px;">We received a request to reset your Campus MSOT password. This link expires in <strong>${mins} minutes</strong> and can be used once.</p>`,
-    `<p style="margin:0 0 20px;"><a href="${safeHref}" style="display:inline-block;background-color:#4f46e5;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:10px 18px;border-radius:6px;">Reset password</a></p>`,
-    `<p style="margin:0 0 8px;font-size:13px;color:#475569;">If the button does not work, copy and paste this link into your browser:</p>`,
-    `<p style="margin:0 0 16px;font-size:12px;word-break:break-all;color:#334155;">${safeHref}</p>`,
-    `<p style="margin:0;font-size:13px;color:#64748b;">If you did not request a password reset, you can ignore this email. Your password has not changed.</p>`,
+    `<p style="margin:0 0 20px;"><a href="${safeHref}" style="display:inline-block;background-color:#171717;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:10px 18px;border-radius:6px;">Reset password</a></p>`,
+    `<p style="margin:0 0 8px;font-size:13px;color:#525252;">If the button does not work, copy and paste this link into your browser:</p>`,
+    `<p style="margin:0 0 16px;font-size:12px;word-break:break-all;color:#404040;">${safeHref}</p>`,
+    `<p style="margin:0;font-size:13px;color:#636363;">If you did not request a password reset, you can ignore this email. Your password has not changed.</p>`,
   ].join("\n");
 
   return {
@@ -138,11 +138,11 @@ export function passwordResetNotificationTemplate(
   ].join("\n");
 
   const bodyHtml = [
-    `<h1 style="margin:0 0 16px;font-size:20px;line-height:1.3;color:#0f172a;">Password changed</h1>`,
+    `<h1 style="margin:0 0 16px;font-size:20px;line-height:1.3;color:#0a0a0a;">Password changed</h1>`,
     `<p style="margin:0 0 12px;font-size:14px;">${escapeHtml(hello)}</p>`,
     `<p style="margin:0 0 12px;font-size:14px;">Your Campus MSOT password was changed on <strong>${escapeHtml(when)}</strong>.</p>`,
     `<p style="margin:0 0 16px;font-size:14px;">All active sessions have been signed out for your security.</p>`,
-    `<p style="margin:0;font-size:13px;color:#64748b;">If you did not make this change, contact your campus administrator immediately.</p>`,
+    `<p style="margin:0;font-size:13px;color:#636363;">If you did not make this change, contact your campus administrator immediately.</p>`,
   ].join("\n");
 
   return {
@@ -175,13 +175,13 @@ export function studentActivationTemplate(
 
   const safeHref = escapeHtml(input.activationUrl);
   const bodyHtml = [
-    `<h1 style="margin:0 0 16px;font-size:20px;line-height:1.3;color:#0f172a;">Activate your student account</h1>`,
+    `<h1 style="margin:0 0 16px;font-size:20px;line-height:1.3;color:#0a0a0a;">Activate your student account</h1>`,
     `<p style="margin:0 0 12px;font-size:14px;">${escapeHtml(hello)}</p>`,
     `<p style="margin:0 0 16px;font-size:14px;">Use the link below to verify your roll number and set your password for Campus MSOT. This link expires in <strong>${mins} minutes</strong> and can be used once.</p>`,
-    `<p style="margin:0 0 20px;"><a href="${safeHref}" style="display:inline-block;background-color:#4f46e5;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:10px 18px;border-radius:6px;">Activate account</a></p>`,
-    `<p style="margin:0 0 8px;font-size:13px;color:#475569;">If the button does not work, copy and paste this link into your browser:</p>`,
-    `<p style="margin:0 0 16px;font-size:12px;word-break:break-all;color:#334155;">${safeHref}</p>`,
-    `<p style="margin:0;font-size:13px;color:#64748b;">If you did not request account activation, you can ignore this email.</p>`,
+    `<p style="margin:0 0 20px;"><a href="${safeHref}" style="display:inline-block;background-color:#171717;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:10px 18px;border-radius:6px;">Activate account</a></p>`,
+    `<p style="margin:0 0 8px;font-size:13px;color:#525252;">If the button does not work, copy and paste this link into your browser:</p>`,
+    `<p style="margin:0 0 16px;font-size:12px;word-break:break-all;color:#404040;">${safeHref}</p>`,
+    `<p style="margin:0;font-size:13px;color:#636363;">If you did not request account activation, you can ignore this email.</p>`,
   ].join("\n");
 
   return {
@@ -224,12 +224,12 @@ export function staffInviteTemplate(input: StaffInviteTemplateInput): MailTempla
   ].join("\n");
 
   const bodyHtml = [
-    `<h1 style="margin:0 0 16px;font-size:20px;line-height:1.3;color:#0f172a;">Campus admin invitation</h1>`,
+    `<h1 style="margin:0 0 16px;font-size:20px;line-height:1.3;color:#0a0a0a;">Campus admin invitation</h1>`,
     `<p style="margin:0 0 12px;font-size:14px;">${escapeHtml(hello)}</p>`,
     `<p style="margin:0 0 12px;font-size:14px;">Mirai HQ has invited you to administer <strong>${escapeHtml(input.campusLabel)}</strong> on Campus MSOT (${escapeHtml(input.titleLabel)}).</p>`,
-    `<p style="margin:0 0 20px;"><a href="${escapeHtml(input.acceptUrl)}" style="display:inline-block;padding:10px 16px;border-radius:8px;background-color:#4f46e5;color:#ffffff;text-decoration:none;font-weight:600;font-size:14px;">Accept invitation</a></p>`,
-    `<p style="margin:0 0 12px;font-size:13px;color:#475569;">This link expires in ${days} days and can be used once. ${escapeHtml(mfaLine)}</p>`,
-    `<p style="margin:0;font-size:13px;color:#64748b;">If you did not expect this invitation, you can ignore this email.</p>`,
+    `<p style="margin:0 0 20px;"><a href="${escapeHtml(input.acceptUrl)}" style="display:inline-block;padding:10px 16px;border-radius:8px;background-color:#171717;color:#ffffff;text-decoration:none;font-weight:600;font-size:14px;">Accept invitation</a></p>`,
+    `<p style="margin:0 0 12px;font-size:13px;color:#525252;">This link expires in ${days} days and can be used once. ${escapeHtml(mfaLine)}</p>`,
+    `<p style="margin:0;font-size:13px;color:#636363;">If you did not expect this invitation, you can ignore this email.</p>`,
   ].join("\n");
 
   return { subject, text, html: wrapHtmlEmail(subject, bodyHtml) };
@@ -257,11 +257,11 @@ export function staffGrantNoticeTemplate(
     "If you did not expect this, contact Mirai HQ.",
   ].join("\n");
   const bodyHtml = [
-    `<h1 style="margin:0 0 16px;font-size:20px;line-height:1.3;color:#0f172a;">Campus admin access</h1>`,
+    `<h1 style="margin:0 0 16px;font-size:20px;line-height:1.3;color:#0a0a0a;">Campus admin access</h1>`,
     `<p style="margin:0 0 12px;font-size:14px;">${escapeHtml(hello)}</p>`,
     `<p style="margin:0 0 12px;font-size:14px;">Mirai HQ gave your existing Campus MSOT account admin access to <strong>${escapeHtml(input.campusLabel)}</strong> (${escapeHtml(input.titleLabel)}).</p>`,
     `<p style="margin:0 0 12px;font-size:14px;"><a href="${escapeHtml(input.loginUrl)}">Sign in</a> with your usual password.</p>`,
-    `<p style="margin:0;font-size:13px;color:#64748b;">If you did not expect this, contact Mirai HQ.</p>`,
+    `<p style="margin:0;font-size:13px;color:#636363;">If you did not expect this, contact Mirai HQ.</p>`,
   ].join("\n");
   return { subject, text, html: wrapHtmlEmail(subject, bodyHtml) };
 }
