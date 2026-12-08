@@ -212,3 +212,4 @@ The standard check set run after every change is
   environment variables). Secrets never go into
   version control: only `.env.example` (with no secret values) is committed.
 - Architecture decisions are recorded in `docs/adr/`; agent instructions are in `CLAUDE.md`.
+
