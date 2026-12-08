@@ -177,7 +177,7 @@ export function ActivityHeatmap({
                             onMouseEnter={() => setHovered(cell)}
                             onFocus={() => setHovered(cell)}
                             onMouseLeave={() => setHovered(null)}
-                            className={`h-[10px] w-[10px] rounded-[2px] transition-transform hover:scale-125 focus:ring-1 focus:ring-accent-text focus:outline-none ${cellLevelClass(cell.count, grid.maxCount)}`}
+                            className={`h-[10px] w-[10px] rounded-[2px] hover:ring-1 hover:ring-foreground focus:ring-1 focus:ring-accent-text focus:outline-none ${cellLevelClass(cell.count, grid.maxCount)}`}
                           />
                         ) : (
                           <span key={`empty-${wIdx}-${dIdx}`} className="h-[10px] w-[10px]" />

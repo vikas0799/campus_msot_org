@@ -61,7 +61,7 @@ export default async function PublicBlogDetailPage({ params }: Props) {
                 href={`/blogs/${encodeURIComponent(post.slug)}/edit`}
                 className={buttonClasses("secondary", "sm")}
               >
-                Edit Post
+                Edit post
               </Link>
             ) : null}
             {canDelete ? <BlogDeleteButton postId={post.id} /> : null}

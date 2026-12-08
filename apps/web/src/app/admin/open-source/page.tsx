@@ -4,7 +4,7 @@ import { OssPageContent } from "@/components/oss/page-content";
 import { checkAdminZoneAccess } from "@/lib/zone-guards";
 
 export const metadata: Metadata = {
-  title: "Open Source Tracker",
+  title: "Open Source tracker",
   robots: { index: false, follow: false },
 };
 export default async function Page({

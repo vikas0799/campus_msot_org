@@ -41,7 +41,7 @@ export const PUBLIC_NAV: readonly NavItem[] = [
   { id: "blogs", label: "Blogs", href: "/blogs", status: "live", deliveredBy: "Blog" },
   {
     id: "campus-blogs",
-    label: "President Blogs",
+    label: "President blogs",
     href: "/campus-blogs",
     status: "live",
     deliveredBy: "President blogs (2026-12)",
@@ -51,7 +51,7 @@ export const PUBLIC_NAV: readonly NavItem[] = [
 /** The header's call to action. */
 export const PUBLIC_SIGN_IN: NavItem = {
   id: "sign-in",
-  label: "Student Sign In",
+  label: "Student sign-in",
   href: "/login",
   status: "live",
   deliveredBy: "Phase 4",

@@ -4,7 +4,7 @@ import { StudentDashboard } from "@/components/readiness/student-dashboard";
 import { loadStudentDashboard } from "@/lib/student-readiness";
 import { checkMemberZoneAccess } from "@/lib/zone-guards";
 
-export const metadata = { title: "My Readiness", robots: { index: false, follow: false } };
+export const metadata = { title: "My readiness", robots: { index: false, follow: false } };
 
 export default async function ReadinessDetailPage() {
   const access = await checkMemberZoneAccess("/app/me/readiness");
@@ -13,7 +13,7 @@ export default async function ReadinessDetailPage() {
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <header>
-        <h1 className="text-2xl font-semibold">My Readiness</h1>
+        <h1 className="text-2xl font-semibold">My readiness</h1>
         <Link href="/app" className="text-accent-text underline">
           Back to overview
         </Link>

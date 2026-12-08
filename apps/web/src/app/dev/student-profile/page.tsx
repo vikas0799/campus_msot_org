@@ -379,8 +379,8 @@ export default async function DevStudentProfilePage({
               href={`/dev/student-profile?campus=${c.key}`}
               className={
                 c.key === activeKey
-                  ? "animated-multi-border-active rounded-full px-3.5 py-1 text-sm font-semibold text-foreground"
-                  : "animated-multi-border rounded-full px-3.5 py-1 text-sm text-foreground transition-transform hover:scale-[1.02]"
+                  ? "rounded-full border border-foreground bg-surface-raised px-3.5 py-1 text-sm font-semibold text-foreground"
+                  : "rounded-full border border-border-subtle px-3.5 py-1 text-sm text-foreground hover:bg-surface-sunken"
               }
             >
               {c.name}

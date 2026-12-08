@@ -43,7 +43,7 @@ export default async function PublicEventDetailPage({ params }: Props) {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6 py-6">
       <Link href="/events" className="text-sm text-accent-text underline">
-        ← Back to Public Events
+        ← Back to Public events
       </Link>
 
       <header className="space-y-3">

@@ -165,7 +165,7 @@ test("clubs CRUD, join/leave, campus member-list isolation, and HQ landing cards
   try {
     // 1. HQ adds one active and one inactive landing card via /hq/settings/landing
     await page.goto("/hq/settings/landing");
-    await expect(page.getByRole("heading", { name: "Landing Cards" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Landing cards" })).toBeVisible();
     await page.getByRole("textbox", { name: "Title", exact: true }).first().fill(cardTitleActive);
     await page
       .getByRole("textbox", { name: /^Link \(/ })
@@ -235,7 +235,7 @@ test("clubs CRUD, join/leave, campus member-list isolation, and HQ landing cards
     await signIn(page, stuG);
     await expect(page).toHaveURL(/\/app$/);
     await page.goto("/app/clubs");
-    await expect(page.getByRole("heading", { name: "Campus Clubs" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Campus clubs" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Kaizen Tech (DEMO)" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Nexcell (DEMO)" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Khel Society (DEMO)" })).toBeVisible();

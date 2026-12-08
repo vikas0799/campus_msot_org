@@ -63,7 +63,7 @@ export function PublicShell({
   return (
     <div className="flex min-h-dvh flex-col">
       <SkipLink />
-      <header className="border-b border-border-subtle bg-nav-bg backdrop-blur">
+      <header className="border-b border-border-subtle bg-background">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-3">
           <Brand />
           <div className="flex flex-wrap items-center gap-2">
@@ -133,7 +133,7 @@ export function MemberShell({
   return (
     <div className="flex min-h-dvh flex-col">
       <SkipLink />
-      <header className="sticky top-0 z-30 border-b border-border-subtle bg-nav-bg backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-border-subtle bg-background">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-3">
           <Brand />
           {items.length > 0 ? (
@@ -217,9 +217,7 @@ function SidebarNav({
       {sections.map((section, index) => (
         <div key={section.title ?? `top-${index}`} className="flex flex-col gap-1">
           {section.title ? (
-            <h2 className="px-3 text-xs font-semibold tracking-wide text-text-muted uppercase">
-              {section.title}
-            </h2>
+            <h2 className="px-3 text-sm font-medium text-text-muted">{section.title}</h2>
           ) : null}
           <ul className="flex flex-col gap-0.5">
             {section.items.map((item) => (
@@ -228,7 +226,7 @@ function SidebarNav({
                   item={item}
                   pathname={pathname}
                   className="block rounded-control px-3 py-2 text-sm text-text-muted hover:bg-surface-sunken hover:text-foreground"
-                  activeClassName="bg-surface-sunken border-l-2 border-accent-text"
+                  activeClassName="bg-surface-sunken font-medium text-foreground"
                 />
               </li>
             ))}
@@ -256,7 +254,7 @@ function SidebarShell({
   return (
     <div className="flex min-h-dvh flex-col">
       <SkipLink />
-      <header className="sticky top-0 z-30 border-b border-border-subtle bg-nav-bg backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-border-subtle bg-background">
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex min-w-0 items-center gap-2">
             {items.length > 0 ? (

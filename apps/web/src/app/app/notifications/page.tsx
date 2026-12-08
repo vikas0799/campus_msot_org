@@ -30,7 +30,7 @@ export default async function NotificationsPage({
           description="Review decisions and correction outcomes will appear here."
           action={
             <Link href="/app/me/work" className="text-accent-text underline">
-              Go to My Work
+              Go to My work
             </Link>
           }
         />

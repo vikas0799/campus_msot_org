@@ -289,7 +289,7 @@ export function HackathonsExplorer({
             <button
               type="button"
               onClick={() => setShowAddForm((v) => !v)}
-              className="animated-multi-border rounded-full px-4 py-1.5 text-xs font-semibold text-foreground"
+              className="rounded-full border border-border-subtle px-4 py-1.5 text-xs font-semibold text-foreground"
             >
               {showAddForm ? "Close Form" : "+ Add Hackathon"}
             </button>
@@ -438,7 +438,7 @@ export function HackathonsExplorer({
                 onClick={() => setOrganiserFilter(f.key)}
                 className={
                   organiserFilter === f.key
-                    ? "animated-multi-border-active rounded-full px-4 py-1.5 text-xs font-semibold text-foreground"
+                    ? "rounded-full border border-foreground bg-surface-raised px-4 py-1.5 text-xs font-semibold text-foreground"
                     : "rounded-full border border-border-subtle bg-surface px-4 py-1.5 text-xs font-medium text-text-muted hover:border-accent-text hover:text-foreground"
                 }
               >
@@ -537,7 +537,7 @@ export function HackathonsExplorer({
                         {ORGANISER_BADGE_LABELS[item.organiserType]}
                       </span>
                       {item.sourcePlatform ? (
-                        <span className="rounded-full border border-violet-400/60 bg-violet-500/15 px-2.5 py-0.5 text-xs font-semibold text-violet-300">
+                        <span className="rounded-full border border-border-strong px-2.5 py-0.5 text-xs font-semibold text-foreground">
                           {item.sourcePlatform}
                         </span>
                       ) : null}
@@ -573,7 +573,7 @@ export function HackathonsExplorer({
 
                   <div className="flex flex-wrap items-center gap-2">
                     {!deadline.isExpired && item.publishStatus === "published" ? (
-                      <span className="animated-multi-border rounded-full px-4 py-1.5 text-sm font-semibold text-foreground">
+                      <span className="rounded-full border border-border-subtle px-4 py-1.5 text-sm font-semibold text-foreground">
                         <SafeExternalLink href={item.applyUrl}>Register Now</SafeExternalLink>
                       </span>
                     ) : null}

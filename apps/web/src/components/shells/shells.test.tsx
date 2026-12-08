@@ -204,11 +204,11 @@ describe("shells", () => {
     // Skip + Practice + Events + Blogs + President Blogs + Sign In + 4 footer links = 10 live links.
     const links = screen.getAllByRole("link");
     expect(links).toHaveLength(10);
-    expect(screen.getByRole("link", { name: "Student Sign In" })).toHaveAttribute("href", "/login");
+    expect(screen.getByRole("link", { name: "Student sign-in" })).toHaveAttribute("href", "/login");
     expect(screen.getByRole("link", { name: "Practice" })).toHaveAttribute("href", "/practice");
     expect(screen.getByRole("link", { name: "Events" })).toHaveAttribute("href", "/events");
     expect(screen.getByRole("link", { name: "Blogs" })).toHaveAttribute("href", "/blogs");
-    expect(screen.getByRole("link", { name: "President Blogs" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "President blogs" })).toHaveAttribute(
       "href",
       "/campus-blogs",
     );
@@ -237,7 +237,7 @@ describe("shells", () => {
 
     expect(screen.getByRole("link", { name: "Practice" })).toHaveAttribute("href", "/practice");
     expect(screen.getByRole("link", { name: "Events" })).toHaveAttribute("href", "/events");
-    expect(screen.getByRole("link", { name: "Student Sign In" })).toHaveAttribute("href", "/login");
+    expect(screen.getByRole("link", { name: "Student sign-in" })).toHaveAttribute("href", "/login");
   });
 
   it("MemberShell: live entries become links with aria-current, plus a bottom tab bar", async () => {

@@ -56,10 +56,7 @@ export default async function HqHomePage({ searchParams }: HqHomeProps) {
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
-      <div>
-        <p className="text-sm text-text-muted">Mirai HQ Console</p>
-        <h1 className="text-2xl font-semibold">Global Administration</h1>
-      </div>
+      <h1 className="text-2xl font-semibold">Global administration</h1>
 
       <ExportMenu
         csvHref={`/api/v1/exports/campus.comparison.csv?${COMPARISON_LIST.toSearchParams(query)}`}

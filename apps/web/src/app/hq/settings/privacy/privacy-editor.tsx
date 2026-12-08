@@ -64,7 +64,7 @@ export function PrivacyEditor({ fields }: PrivacyEditorProps) {
         style={{ contain: "layout paint" }}
       >
         <table className="w-full text-left text-sm" data-testid="privacy-registry-table">
-          <thead className="border-b border-border-subtle bg-surface-sunken text-xs uppercase text-text-muted">
+          <thead className="border-b border-border-subtle bg-surface-sunken text-sm text-text-muted">
             <tr>
               <th scope="col" className="px-3 py-2.5 font-medium">
                 Entity

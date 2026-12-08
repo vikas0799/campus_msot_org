@@ -81,7 +81,7 @@ export function OssSummary({
       <p className="mt-4 text-sm text-text-muted">{OSS_LIMITATIONS}</p>
       {!data.account?.ownershipVerifiedAt ? (
         <p className="mt-2 text-sm text-text-muted">
-          Verify ownership in Edit Profile before PRs qualify.
+          Verify ownership in Edit profile before PRs qualify.
         </p>
       ) : null}
       {own ? (
@@ -160,7 +160,7 @@ export function OssLeaderboard({
     <section className={card}>
       <h2 className="mb-3 text-lg font-semibold">Leaderboard</h2>
       <p className="mb-3 text-sm text-text-muted">
-        Students with the same score share a rank. — means not synced yet.
+        Students with the same score share a rank. A dash means not synced yet.
       </p>
       <div className="min-w-0 max-w-full overflow-x-auto" style={{ contain: "layout paint" }}>
         <table className="w-full text-sm">

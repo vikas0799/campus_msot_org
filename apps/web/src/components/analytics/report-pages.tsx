@@ -135,7 +135,7 @@ export async function ReportContent({ zone, params, searchParams }: ReportConten
             </span>
           </div>
           <AnalyticsChart
-            title={`${REPORT_TITLES[key]} — chart`}
+            title={`${REPORT_TITLES[key]} chart`}
             rows={loaded.data.rows.map((row) => ({
               label: `${row.campus} · ${row.group} · ${row.period} · ${row.metric}`,
               value: row.value,

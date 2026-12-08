@@ -8,7 +8,7 @@ import { operationalScope } from "@/lib/operational-pages";
 import { checkAdminZoneAccess } from "@/lib/zone-guards";
 
 export const metadata = {
-  title: "Campus Admin",
+  title: "Campus admin",
 };
 
 interface AdminHomePageProps {

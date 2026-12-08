@@ -522,7 +522,7 @@ test("AC-PROF-04/05 student profile: directory modal, leaderboard modals, direct
     // 5. Own profile through `/app/students/[ownSlug]` shows members view + Edit Profile hint.
     await page.goto(`/app/students/${viewerProfile.slug}`);
     await expect(page.getByTestId("own-profile-members-hint")).toBeVisible();
-    await expect(page.getByRole("link", { name: "Edit Profile" }).last()).toHaveAttribute(
+    await expect(page.getByRole("link", { name: "Edit profile" }).last()).toHaveAttribute(
       "href",
       "/app/me/profile",
     );

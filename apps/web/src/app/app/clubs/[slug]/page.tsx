@@ -13,7 +13,7 @@ import { formatAbsolute } from "@/lib/format-time";
 import { checkMemberZoneAccess } from "@/lib/zone-guards";
 
 export const metadata: Metadata = {
-  title: "Club Details",
+  title: "Club details",
   robots: { index: false, follow: false },
 };
 
@@ -37,7 +37,7 @@ export default async function MemberClubDetailPage({
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <Link href="/app/clubs" className="text-sm text-accent-text underline">
-        ← Back to Campus Clubs
+        ← Back to Campus clubs
       </Link>
 
       <header className="flex flex-wrap items-start justify-between gap-4">

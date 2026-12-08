@@ -21,8 +21,8 @@ export default function RouteError({ error, retry }: { error: unknown; retry: ()
   return (
     <main id="main-content" className="mx-auto w-full max-w-2xl px-4 py-16">
       <ErrorState
-        title="Something went wrong"
-        description="This page could not be loaded. Please try again."
+        title="This page didn't load"
+        description="The server hit an error. Try again in a moment."
         onRetry={retry}
         requestId={digest}
       />

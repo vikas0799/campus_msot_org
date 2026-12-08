@@ -24,7 +24,6 @@ export default async function PublicCampusPage({ params }: { params: Promise<{ s
       <Link href="/" className="text-sm text-accent-text underline">
         ← Back to Campus MSOT
       </Link>
-      <p className="text-sm font-medium tracking-wide text-accent-text uppercase">Mirai Campus</p>
       <h1 className="text-3xl font-semibold">{title}</h1>
       {campus.displayLabel && campus.name && campus.displayLabel !== campus.name ? (
         <p className="text-sm text-text-muted">Official name: {String(campus.name)}</p>

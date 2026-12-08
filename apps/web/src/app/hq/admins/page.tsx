@@ -303,7 +303,7 @@ export default async function HqAdminsPage({
                     {g.grantedByName ? ` by ${g.grantedByName}` : ""}; revoked{" "}
                     {g.revokedAt ? formatAbsolute(g.revokedAt) : ""}
                     {g.revokedByName ? ` by ${g.revokedByName}` : ""}
-                    {g.reason ? ` — “${g.reason}”` : ""}
+                    {g.reason ? ` (reason: “${g.reason}”)` : ""}
                   </p>
                 </li>
               ))}

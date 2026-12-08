@@ -95,21 +95,13 @@ function scoreForCriterion(
 }
 
 function rankNameClass(rank: number): string {
-  if (rank === 1) return "rank-one-name text-lg tracking-tight";
-  if (rank === 2) return "rank-two-name text-lg tracking-tight";
-  if (rank === 3) return "rank-three-name text-lg tracking-tight";
-  if (rank === 4) return "rank-four-name text-lg tracking-tight";
-  if (rank === 5) return "rank-five-name text-lg tracking-tight";
-  return "text-base font-semibold text-foreground";
+  return rank <= 3
+    ? "text-base font-semibold text-foreground"
+    : "text-base font-medium text-foreground";
 }
 
 function rankBadgeClass(rank: number): string {
-  if (rank === 1)
-    return "border-amber-400/80 bg-gradient-to-br from-amber-500/20 to-red-500/20 text-amber-400";
-  if (rank === 2) return "border-pink-400/80 bg-pink-500/15 text-pink-400";
-  if (rank === 3) return "border-blue-500/80 bg-blue-500/15 text-blue-400";
-  if (rank === 4) return "border-sky-400/80 bg-sky-400/15 text-sky-400";
-  if (rank === 5) return "border-green-400/80 bg-green-500/15 text-green-400";
+  if (rank <= 3) return "border-border-strong bg-surface-raised font-semibold text-foreground";
   return "border-border-subtle bg-surface text-text-muted";
 }
 
@@ -181,11 +173,11 @@ export function RankingsExplorer({
           </button>
           <div className="flex flex-wrap items-center gap-2 text-xs">
             {miraiRank !== null ? (
-              <span className="animated-multi-border rounded-full px-3 py-1 font-semibold text-foreground">
+              <span className="rounded-full border border-border-subtle px-3 py-1 font-semibold text-foreground">
                 Mirai Rank #{miraiRank}
               </span>
             ) : null}
-            <span className="animated-multi-border rounded-full px-3 py-1 font-medium text-foreground">
+            <span className="rounded-full border border-border-subtle px-3 py-1 font-medium text-foreground">
               Campus: {selectedStudent.campusName}
             </span>
           </div>
@@ -218,8 +210,8 @@ export function RankingsExplorer({
               onClick={() => setScope("mirai")}
               className={
                 scope === "mirai"
-                  ? "animated-multi-border-active rounded-full px-4 py-1.5 text-sm font-semibold text-foreground"
-                  : "animated-multi-border rounded-full px-4 py-1.5 text-sm font-medium text-foreground transition-transform hover:scale-[1.02]"
+                  ? "rounded-full border border-foreground bg-surface-raised px-4 py-1.5 text-sm font-semibold text-foreground"
+                  : "rounded-full border border-border-subtle px-4 py-1.5 text-sm font-medium text-foreground hover:bg-surface-sunken"
               }
             >
               Mirai Rank (All Campuses)
@@ -231,8 +223,8 @@ export function RankingsExplorer({
                 onClick={() => setScope(c.key)}
                 className={
                   scope === c.key
-                    ? "animated-multi-border-active rounded-full px-4 py-1.5 text-sm font-semibold text-foreground"
-                    : "animated-multi-border rounded-full px-4 py-1.5 text-sm font-medium text-foreground transition-transform hover:scale-[1.02]"
+                    ? "rounded-full border border-foreground bg-surface-raised px-4 py-1.5 text-sm font-semibold text-foreground"
+                    : "rounded-full border border-border-subtle px-4 py-1.5 text-sm font-medium text-foreground hover:bg-surface-sunken"
                 }
               >
                 {c.name}
@@ -316,11 +308,11 @@ export function RankingsExplorer({
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
                             <span className={rankNameClass(rank)}>{student.profile.fullName}</span>
-                            <span className="animated-multi-border rounded-full px-2.5 py-0.5 text-xs font-medium text-foreground">
+                            <span className="rounded-full border border-border-subtle px-2.5 py-0.5 text-xs font-medium text-foreground">
                               {student.campusName}
                             </span>
                             {scope !== "mirai" ? (
-                              <span className="animated-multi-border rounded-full px-2.5 py-0.5 text-xs font-semibold text-foreground">
+                              <span className="rounded-full border border-border-subtle px-2.5 py-0.5 text-xs font-semibold text-foreground">
                                 Mirai #{miraiRank}
                               </span>
                             ) : null}
@@ -332,7 +324,7 @@ export function RankingsExplorer({
                         </div>
                       </div>
 
-                      <div className="animated-multi-border rounded-full px-4 py-1.5 text-right">
+                      <div className="rounded-full border border-border-subtle px-4 py-1.5 text-right">
                         <p className="text-[10px] tracking-wide text-text-muted uppercase">
                           {activeCriterionMeta?.shortLabel}
                         </p>

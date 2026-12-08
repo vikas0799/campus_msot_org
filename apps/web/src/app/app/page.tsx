@@ -7,14 +7,14 @@ import { StatusChip } from "@/components/ui/status-chip";
 import { loadStudentDashboard } from "@/lib/student-readiness";
 import { checkMemberZoneAccess } from "@/lib/zone-guards";
 
-export const metadata = { title: "Member Portal", robots: { index: false, follow: false } };
+export const metadata = { title: "Member portal", robots: { index: false, follow: false } };
 
 export default async function MemberHomePage() {
   const access = await checkMemberZoneAccess("/app");
   if (!access.allowed) return null;
   const { viewer } = access.data;
   const [dashboard, updating] = await Promise.all([loadStudentDashboard(viewer), scoresUpdating()]);
-  // Same grouping as My Work: there is no approval step, so work is either published or a draft.
+  // Same grouping as My work: there is no approval step, so work is either published or a draft.
   const drafts = dashboard.work.filter(
     (item) => item.status === "draft" || item.status === "rejected",
   ).length;
@@ -29,7 +29,7 @@ export default async function MemberHomePage() {
         <StatusChip tone="success">Profile complete</StatusChip>
         <p className="mt-2">
           <Link href="/app/me/profile" className="text-accent-text underline">
-            Edit Profile
+            Edit profile
           </Link>
         </p>
       </header>

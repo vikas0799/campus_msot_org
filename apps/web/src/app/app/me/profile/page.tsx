@@ -13,7 +13,7 @@ import { loadProfilePage } from "@/lib/profile-page";
 import { checkMemberZoneAccess } from "@/lib/zone-guards";
 
 export const metadata: Metadata = {
-  title: "Edit Profile",
+  title: "Edit profile",
   robots: { index: false, follow: false },
 };
 
@@ -37,9 +37,9 @@ export default async function ProfilePage({ searchParams }: ProfilePageProps) {
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">Edit Profile</h1>
+        <h1 className="text-2xl font-semibold">Edit profile</h1>
         <Link className="text-accent-text underline" href="/app/me/work">
-          My Work
+          My work
         </Link>
       </div>
       {params.saved === "1" ? <Notice>Profile saved.</Notice> : null}

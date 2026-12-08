@@ -436,7 +436,7 @@ test("keyboard: My Work form and error summary", async ({ page }) => {
   await tabTo(page, page.getByRole("button", { name: "Publish", exact: true }));
   await page.keyboard.press("Enter");
   await expect(page.getByRole("alert")).toBeVisible();
-  await tabTo(page, page.getByRole("link", { name: "Back to My Work", exact: true }));
+  await tabTo(page, page.getByRole("link", { name: "Back to My work", exact: true }));
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/app\/me\/work$/);
 });

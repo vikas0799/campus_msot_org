@@ -269,7 +269,7 @@ test.describe("authentication flows", () => {
 
       // Returning home confirms session is gone.
       await page.goto("/");
-      await expect(page.getByRole("link", { name: "Student Sign In" })).toBeVisible();
+      await expect(page.getByRole("link", { name: "Student sign-in" })).toBeVisible();
       await expect(page.getByText(`Signed in as ${email}`)).toHaveCount(0);
     } finally {
       await fixture.cleanup();
@@ -351,7 +351,7 @@ test.describe("authentication flows", () => {
 
       // Other browser session is immediately invalid.
       await otherPage.reload();
-      await expect(otherPage.getByRole("link", { name: "Student Sign In" })).toBeVisible();
+      await expect(otherPage.getByRole("link", { name: "Student sign-in" })).toBeVisible();
       await expect(otherPage.getByText(`Signed in as ${email}`)).toHaveCount(0);
 
       // Notification email arrived in Mailpit.
@@ -569,7 +569,7 @@ test.describe("authentication flows", () => {
       await page.getByRole("button", { name: "Verify and sign in" }).click();
       await expect(page).toHaveURL(/\/hq$/);
       await expect(
-        page.getByRole("heading", { level: 1, name: "Global Administration" }),
+        page.getByRole("heading", { level: 1, name: "Global administration" }),
       ).toBeVisible();
     } finally {
       if (userId) {

@@ -15,7 +15,7 @@ interface Props {
 }
 
 export const metadata: Metadata = {
-  title: "Edit Blog",
+  title: "Edit blog",
   robots: { index: false, follow: false },
 };
 
@@ -40,7 +40,7 @@ export default async function EditBlogPostPage({ params }: Props) {
         >
           ← Back to Post
         </Link>
-        <h1 className="text-3xl font-semibold">Edit Blog Post</h1>
+        <h1 className="text-3xl font-semibold">Edit blog post</h1>
       </div>
 
       <BlogEditor mode="edit" post={post} />

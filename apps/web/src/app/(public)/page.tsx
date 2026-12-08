@@ -26,18 +26,15 @@ export default async function HomePage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-8 py-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm font-medium tracking-wide text-accent-text uppercase">
-          Mirai School of Technology
-        </p>
+        <p className="text-sm font-medium text-text-muted">Mirai School of Technology</p>
         <ThemeToggle />
       </div>
 
       <section className="flex flex-col gap-4">
         <h1 className="text-3xl font-semibold sm:text-4xl">Campus MSOT</h1>
         <p className="max-w-prose text-base text-text-muted">
-          The unified campus portal for Mirai School of Technology students, campus admins, and
-          Mirai HQ — tracking verified work, programming progress, open-source contributions,
-          readiness, and opportunities.
+          Students track their coding, open-source work and placement readiness here, and find
+          opportunities open to their campus. Campus teams and Mirai HQ use it to run each campus.
         </p>
 
         {session ? (
@@ -56,11 +53,11 @@ export default async function HomePage() {
               ) : null}
               {ctx?.grants.some((g) => g.role === "campus_admin") ? (
                 <Link href="/admin" className={buttonClasses("primary", "sm")}>
-                  Open Campus Admin
+                  Open campus admin
                 </Link>
               ) : null}
               <Link href="/app" className={buttonClasses("secondary", "sm")}>
-                Open Member Portal
+                Open member portal
               </Link>
             </div>
           </section>
@@ -68,14 +65,14 @@ export default async function HomePage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col justify-between gap-3 rounded-card border border-border-subtle bg-card-bg p-5">
               <div className="flex flex-col gap-1.5">
-                <h2 className="text-lg font-semibold">Student Sign In</h2>
+                <h2 className="text-lg font-semibold">Student sign-in</h2>
                 <p className="text-sm text-text-muted">
                   Already activated your Mirai account? Sign in with your campus credentials.
                 </p>
               </div>
               <div>
                 <Link href="/login" className={buttonClasses("primary", "md")}>
-                  Go to Sign In
+                  Sign in
                 </Link>
               </div>
             </div>
@@ -90,7 +87,7 @@ export default async function HomePage() {
               </div>
               <div>
                 <Link href="/activate" className={buttonClasses("secondary", "md")}>
-                  Activate Account
+                  Activate account
                 </Link>
               </div>
             </div>
@@ -117,8 +114,8 @@ export default async function HomePage() {
       </section>
 
       {landingCards.length > 0 ? (
-        <section aria-label="Highlights" className="flex flex-col gap-3">
-          <h2 className="text-lg font-semibold">Highlights</h2>
+        <section aria-label="From Mirai HQ" className="flex flex-col gap-3">
+          <h2 className="text-lg font-semibold">From Mirai HQ</h2>
           <ul className="grid gap-3 sm:grid-cols-2">
             {landingCards.map((card) => (
               <li
@@ -137,10 +134,10 @@ export default async function HomePage() {
                 <div className="text-sm">
                   {card.link.startsWith("/") ? (
                     <Link href={card.link} className="font-medium text-accent-text underline">
-                      Explore
+                      Read more
                     </Link>
                   ) : (
-                    <SafeExternalLink href={card.link}>Explore</SafeExternalLink>
+                    <SafeExternalLink href={card.link}>Read more</SafeExternalLink>
                   )}
                 </div>
               </li>
@@ -151,7 +148,7 @@ export default async function HomePage() {
 
       {campuses.length > 0 ? (
         <section aria-label="Campuses" className="flex flex-col gap-3">
-          <h2 className="text-lg font-semibold">Mirai Campuses</h2>
+          <h2 className="text-lg font-semibold">Mirai campuses</h2>
           <ul className="grid gap-3 sm:grid-cols-3">
             {campuses.map((c) => {
               const slug = String(c.slug ?? "");

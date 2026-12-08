@@ -55,7 +55,7 @@ export async function OssPageContent({
           {zone === "app" ? null : (
             <p className="text-sm text-text-muted">{zone === "hq" ? "Mirai HQ" : "Campus Admin"}</p>
           )}
-          <h1 className="text-2xl font-semibold">Open Source Tracker</h1>
+          <h1 className="text-2xl font-semibold">Open Source tracker</h1>
           <p
             className="mt-2 inline-block rounded-control border border-border-subtle px-2 py-1 text-xs"
             data-testid="oss-scope"

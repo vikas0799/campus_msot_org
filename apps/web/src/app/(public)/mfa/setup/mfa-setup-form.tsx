@@ -61,9 +61,7 @@ export function MfaSetupForm() {
           </g>
         </svg>
         <div className="flex w-full flex-col gap-1 text-center">
-          <span className="text-xs font-medium tracking-wide text-text-muted uppercase">
-            Manual setup key
-          </span>
+          <span className="text-sm font-medium text-text-muted">Manual setup key</span>
           <code
             data-testid="totp-manual-secret"
             className="rounded-control bg-surface-raised px-2 py-1 font-mono text-sm break-all text-foreground"

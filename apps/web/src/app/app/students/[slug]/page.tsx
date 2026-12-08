@@ -10,7 +10,7 @@ import { loadStudentMemberProfile } from "@/lib/member-profile-page";
 import { checkMemberZoneAccess } from "@/lib/zone-guards";
 
 export const metadata: Metadata = {
-  title: "Student Profile",
+  title: "Student profile",
   robots: { index: false, follow: false },
 };
 

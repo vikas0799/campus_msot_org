@@ -18,7 +18,7 @@ export default async function AboutPage() {
         portal for Mirai School of Technology campuses.
       </p>
       <section className="flex flex-col gap-2 rounded-card border border-border-subtle bg-card-bg p-5 text-sm text-text-muted">
-        <h2 className="text-base font-semibold text-foreground">Core Principles</h2>
+        <h2 className="text-base font-semibold text-foreground">Core principles</h2>
         <p>Verified work and server-side authorization govern all student and campus records.</p>
       </section>
     </div>

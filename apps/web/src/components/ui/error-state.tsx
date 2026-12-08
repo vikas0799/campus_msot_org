@@ -20,7 +20,7 @@ export interface ErrorStateProps {
 
 export function ErrorState({
   title = "We couldn't load this",
-  description = "Something went wrong on our side. Please try again.",
+  description = "The server hit an error. Try again in a moment.",
   onRetry,
   retryLabel = "Try again",
   requestId,
