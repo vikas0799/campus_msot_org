@@ -1,13 +1,26 @@
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { scoresUpdating } from "@campus-msot/core/scoring";
 
+import { StudentBento, StudentBentoSkeleton } from "@/components/home/student-bento";
 import { StudentDashboard } from "@/components/readiness/student-dashboard";
 import { StatusChip } from "@/components/ui/status-chip";
+import { loadStudentBento } from "@/lib/student-home";
 import { loadStudentDashboard } from "@/lib/student-readiness";
 import { checkMemberZoneAccess } from "@/lib/zone-guards";
 
 export const metadata = { title: "Member portal", robots: { index: false, follow: false } };
+
+type Viewer = Extract<
+  Awaited<ReturnType<typeof checkMemberZoneAccess>>,
+  { allowed: true }
+>["data"]["viewer"];
+type Readiness = Awaited<ReturnType<typeof loadStudentDashboard>>["readiness"];
+
+async function Overview({ viewer, readiness }: { viewer: Viewer; readiness: Readiness }) {
+  return <StudentBento data={await loadStudentBento(viewer, readiness)} />;
+}
 
 export default async function MemberHomePage() {
   const access = await checkMemberZoneAccess("/app");
@@ -38,7 +51,14 @@ export default async function MemberHomePage() {
           Scores updating…
         </p>
       ) : null}
-      <StudentDashboard readiness={dashboard.readiness} snapshots={dashboard.snapshots} />
+      <Suspense fallback={<StudentBentoSkeleton />}>
+        <Overview viewer={viewer} readiness={dashboard.readiness} />
+      </Suspense>
+      <StudentDashboard
+        readiness={dashboard.readiness}
+        snapshots={dashboard.snapshots}
+        showScoreCard={false}
+      />
       <section aria-labelledby="work-heading" className="space-y-3">
         <h2 id="work-heading" className="text-xl font-semibold">
           My work
