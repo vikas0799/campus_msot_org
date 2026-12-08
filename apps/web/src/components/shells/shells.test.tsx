@@ -139,6 +139,17 @@ describe("nav config", () => {
     ]);
   });
 
+  it("the admin sidebar starts with Overview, then titled groups", () => {
+    expect(ADMIN_NAV[0]?.id).toBe("overview");
+    expect(ADMIN_NAV[0]?.group).toBeUndefined();
+    expect([...new Set(ADMIN_NAV.flatMap((i) => (i.group ? [i.group] : [])))]).toEqual([
+      "Students",
+      "Growth",
+      "Campus life",
+      "Admin",
+    ]);
+  });
+
   it("visibleNav hides planned entries unless asked; isActive matches zone roots exactly", () => {
     const planned: NavItem = {
       id: "future",
@@ -150,23 +161,23 @@ describe("nav config", () => {
     const items = [live("a", "/admin/students"), ...ADMIN_NAV, planned];
     expect(visibleNav(items).map((i) => i.id)).toEqual([
       "a",
-      "reports",
-      "readiness-config",
-      "rankings",
-      "open-source",
       "overview",
-      "followup",
-      "activity",
       "students",
       "sgpa",
       "readiness",
+      "followup",
+      "activity",
+      "rankings",
+      "open-source",
+      "products",
       "opportunities",
       "events",
       "clubs",
       "blogs",
-      "meetings",
-      "products",
       "team",
+      "meetings",
+      "readiness-config",
+      "reports",
     ]);
     expect(visibleNav(items, { includePlanned: true })).toHaveLength(items.length);
     expect(isActive(live("x", "/admin"), "/admin")).toBe(true);
@@ -250,6 +261,26 @@ describe("shells", () => {
     const portal = screen.getByRole("navigation", { name: "Portal" });
     expect(within(portal).getByRole("link", { name: "Live products" })).toBeInTheDocument();
     expect(within(tabs).queryByRole("link", { name: "Live products" })).toBeNull();
+    await expectNoSeriousAxeViolations(container);
+  });
+
+  it("AdminShell: grouped entries get a section heading inside the sidebar nav", async () => {
+    const { container } = render(
+      <AdminShell
+        pathname="/admin"
+        nav={[
+          live("overview", "/admin"),
+          { ...live("students", "/admin/students"), group: "Students" },
+          { ...live("sgpa", "/admin/academics"), group: "Students" },
+        ]}
+        campusName="Campus A"
+      >
+        <h1>Overview</h1>
+      </AdminShell>,
+    );
+    const nav = screen.getByRole("navigation", { name: "Campus admin navigation" });
+    expect(within(nav).getAllByRole("heading", { name: "Students" })).toHaveLength(1);
+    expect(within(nav).getAllByRole("link")).toHaveLength(3);
     await expectNoSeriousAxeViolations(container);
   });
 

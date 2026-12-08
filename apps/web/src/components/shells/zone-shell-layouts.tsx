@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRef } from "react";
 
 import { ADMIN_NAV } from "./nav-config";
 
@@ -12,35 +13,89 @@ import {
   type HqCampusSelectorOption,
 } from "@/components/shells/hq-campus-selector";
 import { AdminShell, HqShell, MemberShell } from "@/components/shells/shells";
-import { buttonClasses } from "@/components/ui/button";
-import { SubmitButton } from "@/components/ui/form";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { BellIcon } from "@/components/ui/icons";
 import { logoutAction } from "@/lib/auth-actions";
 
-function AccountControls({ email, settingsHref }: { email: string; settingsHref?: string }) {
+/** "Asha Verma" → "AV"; falls back to the email when there is no name. */
+function initials(name: string, email: string): string {
+  const words = (name.trim() || email).split(/[\s@.]+/).filter(Boolean);
+  const first = words[0]?.[0] ?? "?";
+  const last = words.length > 1 ? (words[words.length - 1]?.[0] ?? "") : "";
+  return (first + last).toUpperCase();
+}
+
+/**
+ * One compact account button (initials, plus the name from tablet width) that opens a menu with the
+ * name and email, Settings where the zone has it, and Sign out. Keeps the header to one row on phones.
+ */
+function AccountMenu({
+  name,
+  email,
+  settingsHref,
+}: {
+  name: string;
+  email: string;
+  settingsHref?: string;
+}) {
+  const logout = useRef<HTMLFormElement>(null);
+  const shown = name.trim() || email;
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="max-w-48 truncate text-sm text-text-muted" title={email}>
-        {email}
-      </span>
-      {settingsHref ? (
-        <Link href={settingsHref} className={buttonClasses("ghost", "sm")}>
-          Settings
-        </Link>
-      ) : null}
-      <form action={logoutAction}>
-        <SubmitButton variant="secondary" size="sm">
-          Sign out
-        </SubmitButton>
-      </form>
-    </div>
+    <>
+      <form ref={logout} action={logoutAction} hidden />
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button
+            type="button"
+            aria-label={`Account menu for ${shown}`}
+            className="flex min-h-11 items-center gap-2 rounded-control px-1.5 text-sm text-text-muted hover:bg-surface-sunken hover:text-foreground"
+          >
+            <span
+              aria-hidden="true"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-solid text-xs font-semibold text-on-primary"
+            >
+              {initials(name, email)}
+            </span>
+            <span className="hidden max-w-40 truncate sm:inline">{shown}</span>
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="max-w-72">
+          <DropdownMenuLabel>
+            <span className="block truncate text-sm text-foreground">{shown}</span>
+            <span className="block truncate font-normal">{email}</span>
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          {settingsHref ? (
+            <DropdownMenuItem asChild className="min-h-11 sm:min-h-0">
+              <Link href={settingsHref}>Settings</Link>
+            </DropdownMenuItem>
+          ) : null}
+          <DropdownMenuItem
+            className="min-h-11 sm:min-h-0"
+            onSelect={() => logout.current?.requestSubmit()}
+          >
+            Sign out
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </>
   );
 }
 
 export function MemberShellLayout({
+  viewerName,
   viewerEmail,
   unreadNotifications = 0,
   children,
 }: {
+  viewerName: string;
   viewerEmail: string;
   unreadNotifications?: number;
   children: ReactNode;
@@ -50,25 +105,23 @@ export function MemberShellLayout({
     <MemberShell
       pathname={pathname}
       account={
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-1">
           <Link
             href="/app/notifications"
             aria-label={`Notifications ${unreadNotifications} unread`}
-            className={buttonClasses("ghost", "sm")}
+            className="relative flex size-11 items-center justify-center rounded-control text-text-muted hover:bg-surface-sunken hover:text-foreground"
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              className="size-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-            >
-              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
-            </svg>
-            <span>Notifications {unreadNotifications}</span>
+            <BellIcon className="size-5" />
+            {unreadNotifications > 0 ? (
+              <span
+                aria-hidden="true"
+                className="absolute top-1.5 right-1 min-w-4 rounded-full bg-danger-solid px-1 text-center text-[10px] leading-4 font-semibold text-on-danger tabular-nums"
+              >
+                {unreadNotifications > 99 ? "99+" : unreadNotifications}
+              </span>
+            ) : null}
           </Link>
-          <AccountControls email={viewerEmail} settingsHref="/app/me/settings" />
+          <AccountMenu name={viewerName} email={viewerEmail} settingsHref="/app/me/settings" />
         </div>
       }
     >
@@ -78,10 +131,12 @@ export function MemberShellLayout({
 }
 
 export function AdminShellLayout({
+  viewerName,
   viewerEmail,
   campusName,
   children,
 }: {
+  viewerName: string;
   viewerEmail: string;
   campusName: string;
   children: ReactNode;
@@ -92,7 +147,7 @@ export function AdminShellLayout({
       nav={ADMIN_NAV}
       pathname={pathname}
       campusName={campusName}
-      account={<AccountControls email={viewerEmail} />}
+      account={<AccountMenu name={viewerName} email={viewerEmail} />}
     >
       {children}
     </AdminShell>
@@ -100,12 +155,14 @@ export function AdminShellLayout({
 }
 
 export function HqShellLayout({
+  viewerName,
   viewerEmail,
   campusOptions,
   selectedCampusId,
   children,
 }: {
   viewerEmail: string;
+  viewerName: string;
   campusOptions: readonly HqCampusSelectorOption[];
   selectedCampusId: string | null;
   children: ReactNode;
@@ -115,7 +172,7 @@ export function HqShellLayout({
     <HqShell
       pathname={pathname}
       campusSelector={<HqCampusSelector options={campusOptions} selectedId={selectedCampusId} />}
-      account={<AccountControls email={viewerEmail} />}
+      account={<AccountMenu name={viewerName} email={viewerEmail} />}
     >
       {children}
     </HqShell>

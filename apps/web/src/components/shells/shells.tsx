@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "../ui/button";
-import { MenuIcon } from "../ui/icons";
+import { BriefcaseIcon, CodeIcon, GitBranchIcon, HomeIcon, MenuIcon, UserIcon } from "../ui/icons";
 import { Drawer } from "../ui/modal";
 import { StatusChip } from "../ui/status-chip";
 import {
@@ -12,6 +12,7 @@ import {
   PUBLIC_NAV,
   PUBLIC_SIGN_IN,
   visibleNav,
+  type NavIcon,
   type NavItem,
 } from "./nav-config";
 import { Brand, NavLink, SkipLink } from "./nav-link";
@@ -112,6 +113,14 @@ export function PublicShell({
 
 // ---------------------------------------------------------------- Member
 
+const TAB_ICONS: Record<NavIcon, typeof HomeIcon> = {
+  home: HomeIcon,
+  code: CodeIcon,
+  "git-branch": GitBranchIcon,
+  briefcase: BriefcaseIcon,
+  user: UserIcon,
+};
+
 export function MemberShell({
   children,
   pathname,
@@ -148,7 +157,7 @@ export function MemberShell({
       <Main
         className={cn(
           "mx-auto w-full max-w-[1280px] px-4 py-6",
-          items.length > 0 && "pb-24 sm:pb-6",
+          tabs.length > 0 && "pb-24 sm:pb-6",
         )}
       >
         {children}
@@ -162,16 +171,22 @@ export function MemberShell({
             className="grid"
             style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
           >
-            {tabs.map((item) => (
-              <li key={item.id} className="min-w-0">
-                <NavLink
-                  item={item}
-                  pathname={pathname}
-                  className="flex min-h-12 flex-col items-center justify-center px-1 py-2 text-center text-xs leading-tight text-text-muted"
-                  activeClassName="border-t-2 border-accent-text"
-                />
-              </li>
-            ))}
+            {tabs.map((item) => {
+              const Icon = item.icon ? TAB_ICONS[item.icon] : null;
+              return (
+                <li key={item.id} className="min-w-0">
+                  <NavLink
+                    item={item}
+                    pathname={pathname}
+                    className="flex min-h-14 flex-col items-center justify-center gap-1 px-0.5 py-1.5 text-center text-[11px] leading-none text-text-muted"
+                    activeClassName="border-t-2 border-accent-text text-accent-text"
+                  >
+                    {Icon ? <Icon className="size-5" /> : null}
+                    <span className="max-w-full truncate whitespace-nowrap">{item.label}</span>
+                  </NavLink>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       ) : null}
@@ -190,20 +205,36 @@ function SidebarNav({
   pathname: string;
   label: string;
 }) {
+  // Consecutive entries with the same `group` form one titled section, in config order.
+  const sections: { title?: string; items: NavItem[] }[] = [];
+  for (const item of items) {
+    const last = sections[sections.length - 1];
+    if (last && last.title === item.group) last.items.push(item);
+    else sections.push({ title: item.group, items: [item] });
+  }
   return (
-    <nav aria-label={label}>
-      <ul className="flex flex-col gap-0.5">
-        {items.map((item) => (
-          <li key={item.id}>
-            <NavLink
-              item={item}
-              pathname={pathname}
-              className="block rounded-control px-3 py-2 text-sm text-text-muted hover:bg-surface-sunken hover:text-foreground"
-              activeClassName="bg-surface-sunken border-l-2 border-accent-text"
-            />
-          </li>
-        ))}
-      </ul>
+    <nav aria-label={label} className="flex flex-col gap-4">
+      {sections.map((section, index) => (
+        <div key={section.title ?? `top-${index}`} className="flex flex-col gap-1">
+          {section.title ? (
+            <h2 className="px-3 text-xs font-semibold tracking-wide text-text-muted uppercase">
+              {section.title}
+            </h2>
+          ) : null}
+          <ul className="flex flex-col gap-0.5">
+            {section.items.map((item) => (
+              <li key={item.id}>
+                <NavLink
+                  item={item}
+                  pathname={pathname}
+                  className="block rounded-control px-3 py-2 text-sm text-text-muted hover:bg-surface-sunken hover:text-foreground"
+                  activeClassName="bg-surface-sunken border-l-2 border-accent-text"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </nav>
   );
 }

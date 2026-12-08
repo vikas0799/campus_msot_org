@@ -135,6 +135,39 @@ export const InboxIcon = createIcon(
   </>,
 );
 
+export const BellIcon = createIcon(
+  "bell",
+  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />,
+);
+export const HomeIcon = createIcon(
+  "home",
+  <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z" />,
+);
+export const CodeIcon = createIcon("code", <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />);
+export const GitBranchIcon = createIcon(
+  "git-branch",
+  <>
+    <circle cx="6" cy="5" r="2" />
+    <circle cx="6" cy="19" r="2" />
+    <circle cx="18" cy="7" r="2" />
+    <path d="M6 7v10M18 9a6 6 0 0 1-6 6H8" />
+  </>,
+);
+export const BriefcaseIcon = createIcon(
+  "briefcase",
+  <>
+    <rect x="3" y="7" width="18" height="13" rx="2" />
+    <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" />
+  </>,
+);
+export const UserIcon = createIcon(
+  "user",
+  <>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21a8 8 0 0 1 16 0" />
+  </>,
+);
+
 /** Spinner: decorative and hidden from assistive tech; motion stops under prefers-reduced-motion. */
 export function SpinnerIcon({ className, ...props }: IconProps) {
   return (

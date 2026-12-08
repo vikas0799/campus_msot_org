@@ -38,6 +38,7 @@ export default async function HqZoneLayout({ children }: Readonly<{ children: Re
 
   return (
     <HqShellLayout
+      viewerName={access.data.viewer.name}
       viewerEmail={access.data.viewer.email}
       campusOptions={options.map((o) => ({ id: o.id, label: o.label }))}
       selectedCampusId={selected?.id ?? null}
