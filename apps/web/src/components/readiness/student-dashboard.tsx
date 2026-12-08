@@ -99,7 +99,7 @@ export function StudentDashboard({
           ) : null}
           <section aria-labelledby="areas-heading" className="space-y-4">
             <h2 id="areas-heading" className="text-xl font-semibold">
-              Seven-area breakdown
+              Score by area
             </h2>
             {score.areas.map((area) => (
               <details
