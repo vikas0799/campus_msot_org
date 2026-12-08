@@ -187,6 +187,24 @@ export async function hardeningFixture() {
     liveUrl: "https://projects.example.test",
     techTags: ["TypeScript"],
   });
+  const products = await db
+    .insert(schema.product)
+    .values(
+      [studentId, presidentStudentId].map((ownerStudentId, n) => ({
+        ownerStudentId,
+        slug: n === 0 ? handle : `${handle}-president`,
+        name: n === 0 ? "DEMO QA product" : "DEMO QA president product",
+        tagline: "DEMO accessibility fixture",
+        description: "DEMO product description",
+        category: "devtools" as const,
+        stage: "beta" as const,
+        techTags: ["TypeScript"],
+        liveUrl: "https://products.example.test",
+      })),
+    )
+    .returning();
+  const [product, presidentProduct] = products;
+  if (!product || !presidentProduct) throw new Error("Missing product fixtures.");
   const [club] = await db
     .insert(schema.club)
     .values({
@@ -266,6 +284,9 @@ export async function hardeningFixture() {
     handle,
     workId: work.id,
     presidentWorkId: presidentWork.id,
+    productId: product.id,
+    productSlug: product.slug,
+    presidentProductSlug: presidentProduct.slug,
     clubId: club.id,
     eventId: event.id,
     eventSlug: event.slug,
@@ -295,6 +316,12 @@ export async function hardeningFixture() {
       await db
         .delete(schema.workItem)
         .where(inArray(schema.workItem.id, [work.id, presidentWork.id]));
+      await db.delete(schema.product).where(
+        inArray(
+          schema.product.id,
+          products.map((row) => row.id),
+        ),
+      );
       await db
         .delete(schema.activationToken)
         .where(inArray(schema.activationToken.studentId, students));
