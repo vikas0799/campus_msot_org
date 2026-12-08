@@ -19,21 +19,16 @@ export function PracticeHub({ tracks }: { tracks: readonly PracticeTrack[] }) {
       >
         <div className="min-w-0 space-y-5">
           <div className="flex flex-wrap items-center gap-3">
-            <p
-              className={`${styles.heroEyebrow} text-xs font-semibold tracking-[0.16em] uppercase`}
-            >
-              Campus MSOT · Interview practice
-            </p>
-            <span className="rounded-full border border-white/25 px-2.5 py-1 text-xs font-medium text-white">
+            <span className={`${styles.previewPill} rounded-full px-2.5 py-1 text-xs font-medium`}>
               Curriculum preview
             </span>
           </div>
           <h1 className="max-w-3xl text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
-            Prepare to explain your thinking, not just your answer.
+            Interview practice
           </h1>
           <p className={`${styles.heroCopy} max-w-2xl text-base leading-relaxed`}>
-            Explore a structured map of the topics behind technical interviews. The track outlines
-            are ready to browse; original lessons and practice material are still being prepared.
+            The topics technical interviews cover, grouped into tracks. You can browse the track
+            outlines now; original lessons and practice questions are still being written.
           </p>
           <div className="flex flex-wrap items-center gap-4 pt-1">
             <Link
@@ -53,19 +48,16 @@ export function PracticeHub({ tracks }: { tracks: readonly PracticeTrack[] }) {
 
         <section
           aria-labelledby="curriculum-process-title"
-          className="min-w-0 border-t border-white/20 pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7"
+          className="min-w-0 border-t border-border-subtle pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7"
         >
-          <p className={`${styles.heroEyebrow} text-xs font-semibold tracking-[0.16em] uppercase`}>
-            Curriculum intent
-          </p>
           <h2 id="curriculum-process-title" className="mt-2 text-xl font-semibold">
             How the curriculum is designed
           </h2>
           <ol className="mt-5 space-y-4">
             {[
-              ["01", "Understand the concept", "Build the fundamentals before adding complexity."],
-              ["02", "Compare approaches", "Notice the trade-offs behind different solutions."],
-              ["03", "Explain your reasoning", "Make decisions clear to an interviewer."],
+              ["1", "Understand the concept", "Build the fundamentals before adding complexity."],
+              ["2", "Compare approaches", "Notice the trade-offs behind different solutions."],
+              ["3", "Explain your reasoning", "Make decisions clear to an interviewer."],
             ].map(([number, title, description]) => (
               <li key={number} className="flex gap-3">
                 <span className={`${styles.heroAccent} pt-0.5 text-xs font-semibold tabular-nums`}>
@@ -81,7 +73,7 @@ export function PracticeHub({ tracks }: { tracks: readonly PracticeTrack[] }) {
             ))}
           </ol>
           <p
-            className={`${styles.heroCopy} mt-5 border-t border-white/20 pt-4 text-xs leading-relaxed`}
+            className={`${styles.heroCopy} mt-5 border-t border-border-subtle pt-4 text-xs leading-relaxed`}
           >
             This is a design preview, not a live lesson or practice session.
           </p>
@@ -93,23 +85,17 @@ export function PracticeHub({ tracks }: { tracks: readonly PracticeTrack[] }) {
         className={`${styles.softPanel} grid grid-cols-2 gap-4 rounded-card border p-4 sm:grid-cols-3 sm:p-5`}
       >
         <div>
-          <p className={`${styles.blueText} text-xs font-semibold tracking-[0.12em] uppercase`}>
-            Learning map
-          </p>
+          <p className={`${styles.muted} text-sm font-medium`}>Learning map</p>
           <p className={`${styles.ink} mt-1 text-xl font-semibold`}>
             {tracks.length} planned tracks
           </p>
         </div>
         <div>
-          <p className={`${styles.blueText} text-xs font-semibold tracking-[0.12em] uppercase`}>
-            Current outline
-          </p>
+          <p className={`${styles.muted} text-sm font-medium`}>Current outline</p>
           <p className={`${styles.ink} mt-1 text-xl font-semibold`}>{topicCount} topic outlines</p>
         </div>
         <div className="col-span-2 border-t pt-3 sm:col-span-1 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
-          <p className={`${styles.blueText} text-xs font-semibold tracking-[0.12em] uppercase`}>
-            Content status
-          </p>
+          <p className={`${styles.muted} text-sm font-medium`}>Content status</p>
           <p className={`${styles.ink} mt-1 text-base font-semibold`}>
             Original material in preparation
           </p>
@@ -119,9 +105,6 @@ export function PracticeHub({ tracks }: { tracks: readonly PracticeTrack[] }) {
       <section aria-labelledby="practice-tracks-title" className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl space-y-2">
-            <p className={`${styles.blueText} text-xs font-semibold tracking-[0.14em] uppercase`}>
-              01 / Start with a subject
-            </p>
             <h2
               id="practice-tracks-title"
               className={`${styles.ink} text-2xl font-semibold tracking-tight`}
@@ -163,7 +146,7 @@ export function PracticeHub({ tracks }: { tracks: readonly PracticeTrack[] }) {
                     className={`${styles.blueText} inline-flex items-center gap-1 text-sm font-semibold`}
                   >
                     Explore
-                    <ChevronRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
+                    <ChevronRightIcon className="size-4" />
                   </span>
                 </span>
               </Link>
@@ -174,9 +157,6 @@ export function PracticeHub({ tracks }: { tracks: readonly PracticeTrack[] }) {
 
       <section aria-labelledby="practice-explore-title" className="space-y-5">
         <div className="max-w-2xl space-y-2">
-          <p className={`${styles.blueText} text-xs font-semibold tracking-[0.14em] uppercase`}>
-            02 / Other ways to explore
-          </p>
           <h2
             id="practice-explore-title"
             className={`${styles.ink} text-2xl font-semibold tracking-tight`}
@@ -194,11 +174,7 @@ export function PracticeHub({ tracks }: { tracks: readonly PracticeTrack[] }) {
               href="/practice/questions"
               className={`${styles.card} group flex h-full min-h-36 flex-col rounded-card border p-5 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring`}
             >
-              <span
-                className={`${styles.blueText} text-xs font-semibold tracking-[0.12em] uppercase`}
-              >
-                Question bank · preview
-              </span>
+              <span className={`${styles.muted} text-sm font-medium`}>Question bank · preview</span>
               <span className={`${styles.ink} mt-2 text-lg font-semibold`}>Question bank</span>
               <span className={`${styles.muted} mt-2 flex-1 text-sm leading-relaxed`}>
                 See the planned subjects for coding, concepts, and short-answer practice. No
@@ -208,7 +184,7 @@ export function PracticeHub({ tracks }: { tracks: readonly PracticeTrack[] }) {
                 className={`${styles.blueText} mt-4 inline-flex items-center gap-1 text-sm font-semibold`}
               >
                 Browse subject outlines
-                <ChevronRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
+                <ChevronRightIcon className="size-4" />
               </span>
             </Link>
           </li>
@@ -217,11 +193,7 @@ export function PracticeHub({ tracks }: { tracks: readonly PracticeTrack[] }) {
               href="/practice/roadmaps"
               className={`${styles.card} group flex h-full min-h-36 flex-col rounded-card border p-5 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring`}
             >
-              <span
-                className={`${styles.blueText} text-xs font-semibold tracking-[0.12em] uppercase`}
-              >
-                Role paths · preview
-              </span>
+              <span className={`${styles.muted} text-sm font-medium`}>Role paths · preview</span>
               <span className={`${styles.ink} mt-2 text-lg font-semibold`}>Role roadmaps</span>
               <span className={`${styles.muted} mt-2 flex-1 text-sm leading-relaxed`}>
                 Review the roles the learning paths are planned to support. No steps or progress
@@ -231,7 +203,7 @@ export function PracticeHub({ tracks }: { tracks: readonly PracticeTrack[] }) {
                 className={`${styles.blueText} mt-4 inline-flex items-center gap-1 text-sm font-semibold`}
               >
                 Browse planned roles
-                <ChevronRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
+                <ChevronRightIcon className="size-4" />
               </span>
             </Link>
           </li>
@@ -239,7 +211,7 @@ export function PracticeHub({ tracks }: { tracks: readonly PracticeTrack[] }) {
       </section>
 
       <p
-        className={`${styles.softPanel} ${styles.muted} rounded-control border-l-4 p-4 text-sm leading-relaxed`}
+        className={`${styles.softPanel} ${styles.muted} rounded-control border p-4 text-sm leading-relaxed`}
       >
         This public curriculum preview contains topic outlines only. Lessons, questions, progress,
         and code execution will appear only after they are ready and approved.
@@ -288,10 +260,8 @@ export function PracticeTrackPreview({ track }: { track: PracticeTrack }) {
             {track.description}
           </p>
         </div>
-        <aside className="border-t border-white/20 pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-5">
-          <p className={`${styles.heroEyebrow} text-xs font-semibold tracking-[0.12em] uppercase`}>
-            Current outline
-          </p>
+        <aside className="border-t border-border-subtle pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-5">
+          <p className={`${styles.muted} text-sm font-medium`}>Current outline</p>
           <p className="mt-1 text-2xl font-semibold">{track.focusAreas.length} topic outlines</p>
           <p className={`${styles.heroCopy} mt-1 text-sm leading-relaxed`}>
             Topic descriptions only. Lesson content is not published.
@@ -301,9 +271,7 @@ export function PracticeTrackPreview({ track }: { track: PracticeTrack }) {
 
       <section aria-label="Track topic outlines" className="space-y-5">
         <div className="max-w-2xl space-y-2">
-          <p className={`${styles.blueText} text-xs font-semibold tracking-[0.14em] uppercase`}>
-            Explore the outline
-          </p>
+          <p className={`${styles.muted} text-sm font-medium`}>Explore the outline</p>
           <h2
             id="track-focus-title"
             className={`${styles.ink} text-2xl font-semibold tracking-tight`}
@@ -338,7 +306,7 @@ export function PracticeTrackPreview({ track }: { track: PracticeTrack }) {
                     className={`${styles.blueText} mt-4 inline-flex items-center gap-1 text-sm font-semibold`}
                   >
                     Read topic outline
-                    <ChevronRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
+                    <ChevronRightIcon className="size-4" />
                   </span>
                 </span>
               </Link>
@@ -369,7 +337,7 @@ export function PracticeTrackPreview({ track }: { track: PracticeTrack }) {
       </section>
 
       <p
-        className={`${styles.softPanel} ${styles.muted} rounded-control border-l-4 p-4 text-sm leading-relaxed`}
+        className={`${styles.softPanel} ${styles.muted} rounded-control border p-4 text-sm leading-relaxed`}
       >
         Lessons, practice questions, and progress tools are not published in this preview.
       </p>
