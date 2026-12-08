@@ -38,56 +38,65 @@ export interface StudentDashboardProps {
   readonly readiness: StudentReadinessView;
   readonly snapshots?: StudentSnapshotHistory;
   readonly detail?: boolean;
+  /** Off on the home page, where the overview already shows the score and category. */
+  readonly showScoreCard?: boolean;
 }
 
-export function StudentDashboard({ readiness, snapshots, detail = false }: StudentDashboardProps) {
+export function StudentDashboard({
+  readiness,
+  snapshots,
+  detail = false,
+  showScoreCard = true,
+}: StudentDashboardProps) {
   const score = readiness.score;
   return (
     <div className="flex flex-col gap-6">
       {score ? (
         <>
-          <section
-            aria-labelledby="score-heading"
-            className="flex flex-wrap items-center gap-6 rounded-card border border-border-subtle bg-card-bg p-5"
-          >
-            <ScoreRing score={score.total} label="Readiness score" />
-            <div className="space-y-2">
-              <h2 id="score-heading" className="text-xl font-semibold">
-                Your readiness
-              </h2>
-              <StatusChip
-                tone={
-                  score.category === "Ready"
-                    ? "ready"
-                    : score.category === "Almost"
-                      ? "almost"
-                      : "needs-work"
-                }
-              >
-                {score.category}
-              </StatusChip>
-              <p>
-                {score.batchRank && score.batchSize
-                  ? `Rank #${score.batchRank} of ${score.batchSize} in your cohort`
-                  : "Cohort rank updating"}
-              </p>
-              <p className="text-sm text-text-muted">
-                {score.cohortAverage === null
-                  ? "Cohort average unavailable"
-                  : `Cohort average ${score.cohortAverage.toFixed(1)} out of 100`}
-              </p>
-              {snapshots?.timeline.length ? (
-                <p className="text-sm text-text-muted">
-                  {snapshots.currentDelta === null
-                    ? "No current delta available"
-                    : `Change since ${snapshots.timeline[0]?.label}: ${snapshots.currentDelta >= 0 ? "+" : ""}${snapshots.currentDelta.toFixed(1)} points`}
-                  {snapshots.scoringRulesChanged ? " · scoring rules changed" : ""}
+          {showScoreCard ? (
+            <section
+              aria-labelledby="score-heading"
+              className="flex flex-wrap items-center gap-6 rounded-card border border-border-subtle bg-card-bg p-5"
+            >
+              <ScoreRing score={score.total} label="Readiness score" />
+              <div className="space-y-2">
+                <h2 id="score-heading" className="text-xl font-semibold">
+                  Your readiness
+                </h2>
+                <StatusChip
+                  tone={
+                    score.category === "Ready"
+                      ? "ready"
+                      : score.category === "Almost"
+                        ? "almost"
+                        : "needs-work"
+                  }
+                >
+                  {score.category}
+                </StatusChip>
+                <p>
+                  {score.batchRank && score.batchSize
+                    ? `Rank #${score.batchRank} of ${score.batchSize} in your cohort`
+                    : "Cohort rank updating"}
                 </p>
-              ) : (
-                <p className="text-sm text-text-muted">No snapshot yet</p>
-              )}
-            </div>
-          </section>
+                <p className="text-sm text-text-muted">
+                  {score.cohortAverage === null
+                    ? "Cohort average unavailable"
+                    : `Cohort average ${score.cohortAverage.toFixed(1)} out of 100`}
+                </p>
+                {snapshots?.timeline.length ? (
+                  <p className="text-sm text-text-muted">
+                    {snapshots.currentDelta === null
+                      ? "No current delta available"
+                      : `Change since ${snapshots.timeline[0]?.label}: ${snapshots.currentDelta >= 0 ? "+" : ""}${snapshots.currentDelta.toFixed(1)} points`}
+                    {snapshots.scoringRulesChanged ? " · scoring rules changed" : ""}
+                  </p>
+                ) : (
+                  <p className="text-sm text-text-muted">No snapshot yet</p>
+                )}
+              </div>
+            </section>
+          ) : null}
           <section aria-labelledby="areas-heading" className="space-y-4">
             <h2 id="areas-heading" className="text-xl font-semibold">
               Seven-area breakdown
@@ -206,7 +215,7 @@ export function StudentDashboard({ readiness, snapshots, detail = false }: Stude
             </section>
           ) : null}
         </>
-      ) : (
+      ) : showScoreCard ? (
         <section className="rounded-card border border-border-subtle bg-card-bg p-5">
           <h2 className="text-xl font-semibold">No readiness score yet</h2>
           <p className="text-sm text-text-muted">
@@ -214,7 +223,7 @@ export function StudentDashboard({ readiness, snapshots, detail = false }: Stude
             No snapshot yet.
           </p>
         </section>
-      )}
+      ) : null}
       {detail ? (
         <section
           aria-labelledby="snapshot-heading"
