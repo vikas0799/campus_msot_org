@@ -7,12 +7,14 @@ import {
   type ProgrammingSortKey,
 } from "@campus-msot/core/dal";
 
+import { numberValue, platformFields } from "./leaderboard-filter-fields";
 import { LeaderboardTable } from "./leaderboard-table";
 
 import type { RankingsPageData } from "@/lib/rankings-page";
 
 import { ExportMenu } from "@/components/exports/export-menu";
 import { buttonClasses } from "@/components/ui/button";
+import { ListFilters } from "@/components/ui/list-filters";
 import { formatAbsolute, formatRelative } from "@/lib/format-time";
 
 const labels: Readonly<Record<ProgrammingPlatform, string>> = {
@@ -90,194 +92,85 @@ export function RankingsPageContent({ data }: { readonly data: RankingsPageData 
         </p>
       </header>
 
-      <form
-        action={base}
-        method="get"
-        className="grid gap-4 rounded-card border border-border-subtle bg-card-bg p-4 sm:grid-cols-2 lg:grid-cols-4"
-        data-testid="ranking-filters"
-      >
-        {zone === "hq" ? (
-          <label className="text-sm">
-            Campus
-            <select
-              name="campusId"
-              defaultValue={data.selectedCampusId ?? ""}
-              className="mt-1 block w-full rounded-control border border-border-strong bg-surface p-2 text-base sm:text-sm"
-            >
-              <option value="">All campuses</option>
-              {data.campusOptions.map((campus) => (
-                <option key={campus.id} value={campus.id}>
-                  {campus.label}
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : data.selectedCampusId ? (
-          <input type="hidden" name="campusId" value={data.selectedCampusId} />
-        ) : null}
-        <label className="text-sm">
-          Batch
-          <select
-            name="batchId"
-            defaultValue={query.filters.batchId ?? ""}
-            className="mt-1 block w-full rounded-control border border-border-strong bg-surface p-2 text-base sm:text-sm"
-          >
-            <option value="">All batches</option>
-            {batchOptions.map((batch) => (
-              <option key={batch.id} value={batch.id}>
-                {batch.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="text-sm">
-          Ranking metric
-          <select
-            name="sort"
-            defaultValue={query.sort.key}
-            className="mt-1 block w-full rounded-control border border-border-strong bg-surface p-2 text-base sm:text-sm"
-          >
-            {sortOptions[platform].map(([entry, label]) => (
-              <option key={entry} value={entry}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="text-sm">
-          Student name
-          <input
-            name="name"
-            maxLength={100}
-            defaultValue={query.filters.name ?? ""}
-            className="mt-1 block w-full rounded-control border border-border-strong bg-surface p-2 text-base sm:text-sm"
-          />
-        </label>
-        <label className="text-sm">
-          Section
-          <select
-            name="section"
-            defaultValue={query.filters.section ?? ""}
-            className="mt-1 block w-full rounded-control border border-border-strong bg-surface p-2 text-base sm:text-sm"
-          >
-            <option value="">All sections</option>
-            {data.sections.map((section) => (
-              <option key={section.id} value={section.id}>
-                {section.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="text-sm">
-          Linked profiles
-          <select
-            name="linked"
-            defaultValue={query.filters.linked ?? "all"}
-            className="mt-1 block w-full rounded-control border border-border-strong bg-surface p-2 text-base sm:text-sm"
-          >
-            <option value="all">Include not linked</option>
-            <option value="only">Linked only</option>
-          </select>
-        </label>
-        {platform === "leetcode" ? (
-          <>
-            <label className="text-sm">
-              Minimum rating
-              <input
-                name="minRating"
-                type="number"
-                min={0}
-                step={1}
-                defaultValue={query.filters.minRating ?? ""}
-                className="mt-1 block w-full rounded-control border border-border-strong bg-surface p-2 text-base sm:text-sm"
-              />
-            </label>
-            <label className="text-sm">
-              Minimum solved
-              <input
-                name="minSolved"
-                type="number"
-                min={0}
-                step={1}
-                defaultValue={query.filters.minSolved ?? ""}
-                className="mt-1 block w-full rounded-control border border-border-strong bg-surface p-2 text-base sm:text-sm"
-              />
-            </label>
-            <label className="text-sm">
-              Badge
-              <input
-                name="badge"
-                maxLength={100}
-                defaultValue={query.filters.badge ?? ""}
-                className="mt-1 block w-full rounded-control border border-border-strong bg-surface p-2 text-base sm:text-sm"
-              />
-            </label>
-          </>
-        ) : null}
-        {platform === "codeforces" ? (
-          <>
-            <label className="text-sm">
-              Minimum rating
-              <input
-                name="minRating"
-                type="number"
-                min={0}
-                step={1}
-                defaultValue={query.filters.minRating ?? ""}
-                className="mt-1 block w-full rounded-control border border-border-strong bg-surface p-2 text-base sm:text-sm"
-              />
-            </label>
-            <label className="text-sm">
-              Rank title
-              <input
-                name="rankTitle"
-                maxLength={100}
-                defaultValue={query.filters.rankTitle ?? ""}
-                className="mt-1 block w-full rounded-control border border-border-strong bg-surface p-2 text-base sm:text-sm"
-              />
-            </label>
-          </>
-        ) : null}
-        {platform === "codechef" ? (
-          <>
-            <label className="text-sm">
-              Minimum rating
-              <input
-                name="minRating"
-                type="number"
-                min={0}
-                step={1}
-                defaultValue={query.filters.minRating ?? ""}
-                className="mt-1 block w-full rounded-control border border-border-strong bg-surface p-2 text-base sm:text-sm"
-              />
-            </label>
-            <label className="text-sm">
-              Stars
-              <input
-                name="stars"
-                type="number"
-                min={0}
-                max={7}
-                step={1}
-                defaultValue={query.filters.stars ?? ""}
-                className="mt-1 block w-full rounded-control border border-border-strong bg-surface p-2 text-base sm:text-sm"
-              />
-            </label>
-          </>
-        ) : null}
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            name="excludeStale"
-            value="true"
-            defaultChecked={query.filters.excludeStale ?? false}
-          />
-          Exclude stale data
-        </label>
-        <button type="submit" className={buttonClasses("primary", "sm")}>
-          Apply filters
-        </button>
-      </form>
+      <ListFilters
+        search={{ param: "name", label: "Student name", value: query.filters.name ?? "" }}
+        sort={{
+          param: "sort",
+          label: "Ranking metric",
+          value: query.sort.key,
+          options: sortOptions[platform].map(([value, label]) => ({ value, label })),
+        }}
+        collapsed
+        keepOnClear={zone === "admin" ? ["campusId"] : []}
+        fields={[
+          ...(zone === "hq"
+            ? [
+                {
+                  kind: "select" as const,
+                  name: "campusId",
+                  label: "Campus",
+                  value: data.selectedCampusId ?? "",
+                  emptyValue: "",
+                  options: [
+                    { value: "", label: "All campuses" },
+                    ...data.campusOptions.map((campus) => ({
+                      value: campus.id,
+                      label: campus.label,
+                    })),
+                  ],
+                  resets: ["batchId", "section"],
+                },
+              ]
+            : []),
+          {
+            kind: "select",
+            name: "batchId",
+            label: "Batch",
+            value: query.filters.batchId ?? "",
+            emptyValue: "",
+            options: [
+              { value: "", label: "All batches" },
+              ...batchOptions.map((batch) => ({ value: batch.id, label: batch.label })),
+            ],
+          },
+          {
+            kind: "select",
+            name: "section",
+            label: "Section",
+            value: query.filters.section ?? "",
+            emptyValue: "",
+            options: [
+              { value: "", label: "All sections" },
+              ...data.sections.map((section) => ({ value: section.id, label: section.label })),
+            ],
+          },
+          {
+            kind: "select",
+            name: "linked",
+            label: "Linked profiles",
+            value: query.filters.linked ?? "all",
+            emptyValue: "all",
+            options: [
+              { value: "all", label: "Include not linked" },
+              { value: "only", label: "Linked only" },
+            ],
+          },
+          {
+            kind: "number",
+            name: "minRating",
+            label: "Minimum rating",
+            value: numberValue(query.filters.minRating),
+            min: 0,
+          },
+          ...platformFields(platform, query.filters),
+          {
+            kind: "checkbox",
+            name: "excludeStale",
+            label: "Exclude stale data",
+            checked: query.filters.excludeStale ?? false,
+          },
+        ]}
+      />
 
       <LeaderboardTable platform={platform} rows={data.rows} now={now} zone={zone} />
 

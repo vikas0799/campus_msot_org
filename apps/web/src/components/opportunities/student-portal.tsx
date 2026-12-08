@@ -4,6 +4,7 @@ import { BookmarkButton } from "./bookmark-button";
 
 import type { OpportunityFilters, OpportunityRecord } from "@campus-msot/core/opportunities";
 
+import { ListFilters, type ListFilterField } from "@/components/ui/list-filters";
 import { SafeExternalLink } from "@/components/ui/safe-external-link";
 
 const TABS = [
@@ -107,167 +108,93 @@ export function OpportunityCard({
   );
 }
 
-function Field({
-  label,
-  name,
-  value,
-  type = "text",
-}: {
-  readonly label: string;
-  readonly name: string;
-  readonly value?: string | number;
-  readonly type?: string;
-}) {
-  return (
-    <label className="flex min-w-0 flex-col gap-1 text-sm font-medium">
-      {label}
-      <input
-        className="min-h-10 w-full rounded-md border border-border bg-surface px-2"
-        name={name}
-        type={type}
-        defaultValue={value ?? ""}
-      />
-    </label>
-  );
-}
-function Select({
-  label,
-  name,
-  value,
-  options,
-}: {
-  readonly label: string;
-  readonly name: string;
-  readonly value?: string;
-  readonly options: readonly (readonly [string, string])[];
-}) {
-  return (
-    <label className="flex min-w-0 flex-col gap-1 text-sm font-medium">
-      {label}
-      <select
-        className="min-h-10 w-full rounded-md border border-border bg-surface px-2"
-        name={name}
-        defaultValue={value ?? ""}
-      >
-        <option value="">Any</option>
-        {options.map(([key, text]) => (
-          <option key={key} value={key}>
-            {text}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
-}
+const text = (value: string | number | undefined) => (value === undefined ? "" : String(value));
+
+/** Every opportunity filter in the shared filter pattern; the category comes from the tab. */
 function Filters({
   filters,
-  action,
+  categoryPath,
 }: {
   readonly filters: OpportunityFilters;
-  readonly action: string;
+  readonly categoryPath?: string;
 }) {
+  const select = (
+    name: string,
+    label: string,
+    value: string | undefined,
+    options: readonly (readonly [string, string])[],
+  ): ListFilterField => ({
+    kind: "select",
+    name,
+    label,
+    value: value ?? "",
+    emptyValue: "",
+    options: [{ value: "", label: "Any" }, ...options.map(([v, l]) => ({ value: v, label: l }))],
+  });
+  const input = (
+    kind: "text" | "number" | "date",
+    name: string,
+    label: string,
+    value: string | number | undefined,
+    hint?: string,
+  ): ListFilterField => ({ kind, name, label, value: text(value), ...(hint ? { hint } : {}) });
   return (
-    <details
-      className="rounded-xl border border-border bg-surface p-3 max-sm:open:fixed max-sm:open:inset-x-0 max-sm:open:bottom-0 max-sm:open:z-50 max-sm:open:max-h-[85dvh] max-sm:open:overflow-y-auto max-sm:open:rounded-t-2xl max-sm:open:shadow-xl lg:sticky lg:top-4 lg:self-start"
-      open={false}
-    >
-      <summary className="cursor-pointer font-semibold">Filters</summary>
-      <form
-        action={action}
-        method="get"
-        className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1"
-      >
-        <Select
-          label="Category"
-          name="category"
-          value={filters.category}
-          options={[
-            ["hackathon", "Hackathons"],
-            ["fellowship", "Fellowships"],
-            ["internship", "Internships"],
-            ["job", "Jobs"],
-            ["other", "Other"],
-          ]}
-        />
-        <Field label="Year of study" name="year" type="number" value={filters.year} />
-        <Field label="Deadline from" name="deadlineFrom" type="date" value={filters.deadlineFrom} />
-        <Field label="Deadline to" name="deadlineTo" type="date" value={filters.deadlineTo} />
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            name="closingSoon"
-            value="true"
-            defaultChecked={filters.closingSoon}
-          />{" "}
-          Closing soon
-        </label>
-        <Field
-          label="My age (used for this search only)"
-          name="age"
-          type="number"
-          value={filters.age}
-        />
-        <Select
-          label="Gender eligibility"
-          name="gender"
-          value={filters.gender}
-          options={[
-            ["any", "Any"],
-            ["women_only", "Women only"],
-            ["women_and_nonbinary", "Women and nonbinary"],
-            ["other", "Other"],
-          ]}
-        />
-        <Select
-          label="Compensation status"
-          name="paid"
-          value={filters.paid}
-          options={[
-            ["paid", "Paid"],
-            ["unpaid", "Unpaid"],
-          ]}
-        />
-        <Field label="Minimum compensation" name="compMin" type="number" value={filters.compMin} />
-        <Field label="Maximum compensation" name="compMax" type="number" value={filters.compMax} />
-        <Field label="Location" name="location" value={filters.location} />
-        <Select
-          label="Mode"
-          name="mode"
-          value={filters.mode}
-          options={[
-            ["remote", "Remote"],
-            ["hybrid", "Hybrid"],
-            ["onsite", "Onsite"],
-          ]}
-        />
-        <Field label="Skill" name="skills" value={filters.skills} />
-        <Field label="Degree" name="degree" value={filters.degree} />
-        <Field label="Branch" name="branch" value={filters.branch} />
-        <Field label="Experience level" name="experience" value={filters.experience} />
-        <Field label="Organiser" name="organiser" value={filters.organiser} />
-        <Field label="Keyword" name="keyword" value={filters.keyword} />
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            name="matchesProfile"
-            value="true"
-            defaultChecked={filters.matchesProfile}
-          />{" "}
-          Matches my profile
-        </label>
-        <div className="flex gap-2">
-          <button
-            className="rounded-md bg-primary-solid px-3 py-2 text-sm text-white"
-            type="submit"
-          >
-            Apply filters
-          </button>
-          <Link className="rounded-md border px-3 py-2 text-sm" href={action}>
-            Clear all
-          </Link>
-        </div>
-      </form>
-    </details>
+    <ListFilters
+      search={{ param: "keyword", label: "Keyword", value: filters.keyword ?? "" }}
+      collapsed
+      fields={[
+        ...(categoryPath
+          ? []
+          : [
+              select("category", "Category", filters.category, [
+                ["hackathon", "Hackathons"],
+                ["fellowship", "Fellowships"],
+                ["internship", "Internships"],
+                ["job", "Jobs"],
+                ["other", "Other"],
+              ]),
+            ]),
+        input("number", "year", "Year of study", filters.year),
+        input("date", "deadlineFrom", "Deadline from", filters.deadlineFrom),
+        input("date", "deadlineTo", "Deadline to", filters.deadlineTo),
+        {
+          kind: "checkbox",
+          name: "closingSoon",
+          label: "Closing soon",
+          checked: !!filters.closingSoon,
+        },
+        input("number", "age", "My age", filters.age, "Used for this search only."),
+        select("gender", "Gender eligibility", filters.gender, [
+          ["any", "Any"],
+          ["women_only", "Women only"],
+          ["women_and_nonbinary", "Women and nonbinary"],
+          ["other", "Other"],
+        ]),
+        select("paid", "Compensation status", filters.paid, [
+          ["paid", "Paid"],
+          ["unpaid", "Unpaid"],
+        ]),
+        input("number", "compMin", "Minimum compensation", filters.compMin),
+        input("number", "compMax", "Maximum compensation", filters.compMax),
+        input("text", "location", "Location", filters.location),
+        select("mode", "Mode", filters.mode, [
+          ["remote", "Remote"],
+          ["hybrid", "Hybrid"],
+          ["onsite", "Onsite"],
+        ]),
+        input("text", "skills", "Skill", filters.skills),
+        input("text", "degree", "Degree", filters.degree),
+        input("text", "branch", "Branch", filters.branch),
+        input("text", "experience", "Experience level", filters.experience),
+        input("text", "organiser", "Organiser", filters.organiser),
+        {
+          kind: "checkbox",
+          name: "matchesProfile",
+          label: "Matches my profile",
+          checked: !!filters.matchesProfile,
+        },
+      ]}
+    />
   );
 }
 export function OpportunityList({
@@ -321,17 +248,8 @@ export function OpportunityList({
           Saved
         </Link>
       </nav>
-      {query.size > 0 && (
-        <ul aria-label="Applied filters" className="flex flex-wrap gap-2">
-          {[...query.entries()].map(([key, value]) => (
-            <li key={key} className="rounded-full border px-2 py-1 text-xs">
-              {key}: {value}
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className="grid min-w-0 gap-5 lg:grid-cols-[16rem_minmax(0,1fr)]">
-        <Filters filters={filters} action="/app/opportunities" />
+      <Filters filters={filters} {...(categoryPath ? { categoryPath } : {})} />
+      <div className="min-w-0">
         <section className="min-w-0" aria-label="Opportunity results">
           <p className="mb-3 text-sm" role="status">
             {total} opportunities found

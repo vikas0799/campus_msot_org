@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ProductCard, ProductDetail } from "@campus-msot/core/products";
 
 import { ProductImage } from "@/components/products/product-image";
+import { ListFilters } from "@/components/ui/list-filters";
 import { SafeExternalLink } from "@/components/ui/safe-external-link";
 import {
   CATEGORY_LABELS,
@@ -67,81 +68,72 @@ export function ProductStats({
   );
 }
 
-/** Search and filters as a plain GET form, so results are shareable links. */
+/** A value from the URL, or the "no filter" value when it is not one of the options. */
+const known = (value: string | undefined, options: readonly { value: string }[], empty = "") =>
+  value && options.some((option) => option.value === value) ? value : empty;
+
+/** Search, sort and filters in the shared filter pattern; every change updates the URL. */
 export function ProductFilterForm({
-  action,
   values,
   campuses,
-  extra,
+  keepOnClear,
 }: {
-  readonly action: string;
   readonly values: ProductFilterValues;
   readonly campuses: readonly { readonly id: string; readonly name: string }[];
-  readonly extra?: React.ReactNode;
+  /** Params kept when clearing, e.g. "mine" on My products. */
+  readonly keepOnClear?: readonly string[];
 }) {
-  const control =
-    "rounded-control border border-border-subtle bg-card-bg px-3 py-2 text-sm text-foreground";
+  const campusOptions = campuses.map((campus) => ({ value: campus.id, label: campus.name }));
   return (
-    <form action={action} className="flex flex-wrap items-end gap-3" role="search">
-      <label className="flex flex-col gap-1 text-sm">
-        Search
-        <input name="q" defaultValue={values.q} placeholder="Name or tagline" className={control} />
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        Campus
-        <select name="campus" defaultValue={values.campus ?? ""} className={control}>
-          <option value="">All campuses</option>
-          {campuses.map((campus) => (
-            <option key={campus.id} value={campus.id}>
-              {campus.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        Category
-        <select name="category" defaultValue={values.category ?? ""} className={control}>
-          <option value="">All categories</option>
-          {CATEGORY_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        Stage
-        <select name="stage" defaultValue={values.stage ?? ""} className={control}>
-          <option value="">All stages</option>
-          {STAGE_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        Tech tag
-        <input name="tag" defaultValue={values.tag} placeholder="e.g. React" className={control} />
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        Sort
-        <select name="sort" defaultValue={values.sort ?? "newest"} className={control}>
-          {SORT_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </label>
-      {extra}
-      <button
-        type="submit"
-        className="rounded-control bg-primary-solid px-4 py-2 text-sm text-on-primary hover:bg-primary-solid-hover"
-      >
-        Apply
-      </button>
-    </form>
+    <ListFilters
+      search={{
+        param: "q",
+        label: "Search",
+        value: values.q ?? "",
+        placeholder: "Name or tagline",
+      }}
+      sort={{
+        param: "sort",
+        label: "Sort",
+        value: known(values.sort, SORT_OPTIONS, "newest"),
+        options: SORT_OPTIONS,
+      }}
+      keepOnClear={keepOnClear}
+      fields={[
+        {
+          kind: "select",
+          name: "campus",
+          label: "Campus",
+          value: known(values.campus, campusOptions),
+          emptyValue: "",
+          options: [{ value: "", label: "All campuses" }, ...campusOptions],
+        },
+        {
+          kind: "select",
+          name: "category",
+          label: "Category",
+          value: known(values.category, CATEGORY_OPTIONS),
+          emptyValue: "",
+          options: [{ value: "", label: "All categories" }, ...CATEGORY_OPTIONS],
+        },
+        {
+          kind: "select",
+          name: "stage",
+          label: "Stage",
+          value: known(values.stage, STAGE_OPTIONS),
+          emptyValue: "",
+          options: [{ value: "", label: "All stages" }, ...STAGE_OPTIONS],
+        },
+        {
+          kind: "text",
+          name: "tag",
+          label: "Tech tag",
+          value: values.tag ?? "",
+          placeholder: "e.g. React",
+          maxLength: 30,
+        },
+      ]}
+    />
   );
 }
 

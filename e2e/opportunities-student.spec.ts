@@ -147,9 +147,8 @@ test("student opportunities: campus visibility, filters, bookmark, safe apply an
     await page.goto("/app/opportunities/saved");
     await expect(page.getByRole("link", { name: `DEMO Quantum ${tag}` })).toBeVisible();
     await page.goto("/app/opportunities");
-    await page.getByText("Filters", { exact: true }).click();
-    await page.getByLabel("Keyword").fill(`Quantum ${tag}`);
-    await page.getByRole("button", { name: "Apply filters" }).click();
+    await page.getByLabel("Keyword", { exact: true }).fill(`Quantum ${tag}`);
+    await page.getByRole("button", { name: "Search", exact: true }).click();
     await expect(page.getByRole("link", { name: `DEMO Quantum ${tag}` })).toBeVisible();
     expect(await seriousAxeViolations(page)).toEqual([]);
     expect(
