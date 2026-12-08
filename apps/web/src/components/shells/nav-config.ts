@@ -11,6 +11,9 @@
 
 export type NavStatus = "live" | "planned";
 
+/** Icon shown above the label in the phone bottom tab bar. */
+export type NavIcon = "home" | "code" | "git-branch" | "briefcase" | "user";
+
 export interface NavItem {
   id: string;
   label: string;
@@ -20,6 +23,10 @@ export interface NavItem {
   deliveredBy: string;
   /** Left out of the phone bottom tab bar, which keeps the five plan.md §15.2 tabs. */
   desktopOnly?: boolean;
+  /** Icon for the phone bottom tab bar (member portal only). */
+  icon?: NavIcon;
+  /** Sidebar section heading (admin); entries without one sit at the top. */
+  group?: string;
 }
 
 export const PUBLIC_NAV: readonly NavItem[] = [
@@ -68,6 +75,7 @@ export const MEMBER_NAV: readonly NavItem[] = [
     href: "/app",
     status: "live",
     deliveredBy: "Phase 6 (member home; dashboard content Phase 17)",
+    icon: "home",
   },
   {
     id: "programming",
@@ -75,6 +83,7 @@ export const MEMBER_NAV: readonly NavItem[] = [
     href: "/app/programming",
     status: "live",
     deliveredBy: "Phase 14",
+    icon: "code",
   },
   {
     id: "open-source",
@@ -82,6 +91,7 @@ export const MEMBER_NAV: readonly NavItem[] = [
     href: "/app/open-source",
     status: "live",
     deliveredBy: "Phase 12",
+    icon: "git-branch",
   },
   {
     id: "opportunities",
@@ -89,6 +99,7 @@ export const MEMBER_NAV: readonly NavItem[] = [
     href: "/app/opportunities",
     status: "live",
     deliveredBy: "Phase 18",
+    icon: "briefcase",
   },
   {
     id: "products",
@@ -98,59 +109,25 @@ export const MEMBER_NAV: readonly NavItem[] = [
     deliveredBy: "Products (2026-12)",
     desktopOnly: true,
   },
-  { id: "me", label: "Me", href: "/app/me/profile", status: "live", deliveredBy: "Phase 10" },
+  {
+    id: "me",
+    label: "Me",
+    href: "/app/me/profile",
+    status: "live",
+    deliveredBy: "Phase 10",
+    icon: "user",
+  },
 ];
 
 export const ADMIN_NAV: readonly NavItem[] = [
-  {
-    id: "reports",
-    label: "Reports",
-    href: "/admin/reports",
-    status: "live",
-    deliveredBy: "Phase 22",
-  },
-  {
-    id: "readiness-config",
-    label: "Readiness configuration",
-    href: "/admin/readiness/config",
-    status: "live",
-    deliveredBy: "Phase 16",
-  },
-  {
-    id: "rankings",
-    label: "Rankings",
-    href: "/admin/rankings/leetcode",
-    status: "live",
-    deliveredBy: "Phase 14",
-  },
-  {
-    id: "open-source",
-    label: "Open Source",
-    href: "/admin/open-source",
-    status: "live",
-    deliveredBy: "Phase 12",
-  },
   { id: "overview", label: "Overview", href: "/admin", status: "live", deliveredBy: "Phase 21" },
-  {
-    id: "followup",
-    label: "Follow-up",
-    href: "/admin/followup",
-    status: "live",
-    deliveredBy: "Phase 21",
-  },
-  {
-    id: "activity",
-    label: "Activity",
-    href: "/admin/activity",
-    status: "live",
-    deliveredBy: "Phase 21",
-  },
   {
     id: "students",
     label: "Students",
     href: "/admin/students",
     status: "live",
     deliveredBy: "Phase 8 (Prompt 8.2)",
+    group: "Students",
   },
   {
     id: "sgpa",
@@ -158,49 +135,47 @@ export const ADMIN_NAV: readonly NavItem[] = [
     href: "/admin/academics",
     status: "live",
     deliveredBy: "Campus manager SGPA (2026-12)",
+    group: "Students",
   },
-
   {
     id: "readiness",
     label: "Readiness",
     href: "/admin/readiness",
     status: "live",
     deliveredBy: "Phase 17",
+    group: "Students",
   },
   {
-    id: "opportunities",
-    label: "Opportunities",
-    href: "/admin/opportunities",
+    id: "followup",
+    label: "Follow-up",
+    href: "/admin/followup",
     status: "live",
-    deliveredBy: "Phase 18",
+    deliveredBy: "Phase 21",
+    group: "Students",
   },
   {
-    id: "events",
-    label: "Events",
-    href: "/admin/events",
+    id: "activity",
+    label: "Activity",
+    href: "/admin/activity",
     status: "live",
-    deliveredBy: "Phase 19",
+    deliveredBy: "Phase 21",
+    group: "Students",
   },
   {
-    id: "clubs",
-    label: "Clubs",
-    href: "/admin/clubs",
+    id: "rankings",
+    label: "Rankings",
+    href: "/admin/rankings/leetcode",
     status: "live",
-    deliveredBy: "Phase 19",
+    deliveredBy: "Phase 14",
+    group: "Growth",
   },
   {
-    id: "blogs",
-    label: "Blogs",
-    href: "/admin/blogs",
+    id: "open-source",
+    label: "Open Source",
+    href: "/admin/open-source",
     status: "live",
-    deliveredBy: "President blogs (2026-12)",
-  },
-  {
-    id: "meetings",
-    label: "Presidents' meeting",
-    href: "/admin/meetings",
-    status: "live",
-    deliveredBy: "Weekly presidents' meeting (2026-12)",
+    deliveredBy: "Phase 12",
+    group: "Growth",
   },
   {
     id: "products",
@@ -208,8 +183,72 @@ export const ADMIN_NAV: readonly NavItem[] = [
     href: "/admin/products",
     status: "live",
     deliveredBy: "Products (2026-12)",
+    group: "Growth",
   },
-  { id: "team", label: "Team", href: "/admin/team", status: "live", deliveredBy: "Phase 21" },
+  {
+    id: "opportunities",
+    label: "Opportunities",
+    href: "/admin/opportunities",
+    status: "live",
+    deliveredBy: "Phase 18",
+    group: "Growth",
+  },
+  {
+    id: "events",
+    label: "Events",
+    href: "/admin/events",
+    status: "live",
+    deliveredBy: "Phase 19",
+    group: "Campus life",
+  },
+  {
+    id: "clubs",
+    label: "Clubs",
+    href: "/admin/clubs",
+    status: "live",
+    deliveredBy: "Phase 19",
+    group: "Campus life",
+  },
+  {
+    id: "blogs",
+    label: "Blogs",
+    href: "/admin/blogs",
+    status: "live",
+    deliveredBy: "President blogs (2026-12)",
+    group: "Campus life",
+  },
+  {
+    id: "team",
+    label: "Team",
+    href: "/admin/team",
+    status: "live",
+    deliveredBy: "Phase 21",
+    group: "Admin",
+  },
+  {
+    id: "meetings",
+    label: "Presidents' meeting",
+    href: "/admin/meetings",
+    status: "live",
+    deliveredBy: "Weekly presidents' meeting (2026-12)",
+    group: "Admin",
+  },
+  {
+    id: "readiness-config",
+    label: "Readiness configuration",
+    href: "/admin/readiness/config",
+    status: "live",
+    deliveredBy: "Phase 16",
+    group: "Admin",
+  },
+  {
+    id: "reports",
+    label: "Reports",
+    href: "/admin/reports",
+    status: "live",
+    deliveredBy: "Phase 22",
+    group: "Admin",
+  },
 ];
 
 export const HQ_NAV: readonly NavItem[] = [

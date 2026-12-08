@@ -38,7 +38,11 @@ export default async function MemberZoneLayout({
     await scopeFor(access.data.viewer, "profile", "read"),
   );
   return (
-    <MemberShellLayout viewerEmail={access.data.viewer.email} unreadNotifications={unread}>
+    <MemberShellLayout
+      viewerName={access.data.viewer.name}
+      viewerEmail={access.data.viewer.email}
+      unreadNotifications={unread}
+    >
       {children}
       {modal}
     </MemberShellLayout>

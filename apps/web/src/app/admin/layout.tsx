@@ -30,7 +30,11 @@ export default async function AdminZoneLayout({ children }: Readonly<{ children:
   }
 
   return (
-    <AdminShellLayout viewerEmail={access.data.viewer.email} campusName={access.data.campusName}>
+    <AdminShellLayout
+      viewerName={access.data.viewer.name}
+      viewerEmail={access.data.viewer.email}
+      campusName={access.data.campusName}
+    >
       <ExportNotifications />
       {children}
     </AdminShellLayout>

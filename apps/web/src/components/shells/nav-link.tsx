@@ -64,7 +64,10 @@ export function Brand({ suffix }: { suffix?: string }) {
   return (
     <span className="inline-flex items-baseline gap-2 font-semibold whitespace-nowrap">
       <span className="text-accent-text">Campus MSOT</span>
-      {suffix ? <span className="text-sm font-medium text-text-muted">{suffix}</span> : null}
+      {/* The zone name is hidden on phones so the header stays one row. */}
+      {suffix ? (
+        <span className="hidden text-sm font-medium text-text-muted sm:inline">{suffix}</span>
+      ) : null}
     </span>
   );
 }
