@@ -9,42 +9,40 @@
  * parse them; it checks every pair it lists, in both themes (text ≥ 4.5:1, UI elements ≥ 3:1).
  * A token may alias another with var(--x) and nothing else.
  *
- * Legacy tokens (git show 9b79ad9:client/src/app/globals.css) keep their values. Placeholder brand:
- * legacy indigo (OQ-26 not required). Note that the legacy dark `--primary` (#6366f1) is only 4.47:1
- * with white text, so solid fills use `--primary-solid` and accent text uses `--accent-text`.
+ * Graphite theme: neutral greys, black (light) or near-white (dark) solid fills, and blue only for
+ * links and focus. The legacy token names are kept so components need no change.
  */
 :root {
   color-scheme: light;
 
   /* Legacy */
   --background: #ffffff;
-  --foreground: #0f172a;
-  --card-bg: #f8fafc;
-  --card-border: #e2e8f0;
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --text-muted: #64748b;
+  --foreground: #0a0a0a;
+  --card-bg: #fafafa;
+  --card-border: #e8e8e8;
+  --primary: #171717;
+  --primary-hover: #383838;
+  --text-muted: #636363;
   --nav-bg: rgba(255, 255, 255, 0.8);
 
   /* Brand roles */
-  --primary-solid: #4f46e5;
-  --primary-solid-hover: #4338ca;
+  --primary-solid: #171717;
+  --primary-solid-hover: #383838;
   --on-primary: #ffffff;
-  --accent-text: #4f46e5;
+  --accent-text: #0060c7;
 
   /* Surfaces and elevation: borders first, shadows only for floating layers */
   --surface: var(--background);
   --surface-sunken: var(--card-bg);
   --surface-raised: #ffffff;
   --border-subtle: var(--card-border);
-  --border-strong: #64748b;
-  --overlay: rgba(15, 23, 42, 0.5);
-  --elevation-raised: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.1);
-  --elevation-overlay:
-    0 10px 15px -3px rgba(15, 23, 42, 0.12), 0 4px 6px -4px rgba(15, 23, 42, 0.1);
+  --border-strong: #737373;
+  --overlay: rgba(0, 0, 0, 0.5);
+  --elevation-raised: 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.08);
+  --elevation-overlay: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.08);
 
   /* Focus */
-  --focus-ring: #4f46e5;
+  --focus-ring: #0060c7;
 
   /* Semantic status (fg = text/icon, bg = fill, border = UI boundary) */
   --success-fg: #166534;
@@ -61,9 +59,9 @@
   --info-fg: #1e40af;
   --info-bg: #eff6ff;
   --info-border: #2563eb;
-  --neutral-fg: #334155;
-  --neutral-bg: #f1f5f9;
-  --neutral-border: #64748b;
+  --neutral-fg: #404040;
+  --neutral-bg: #f5f5f5;
+  --neutral-border: #737373;
 
   /* Readiness categories (plan.md §12) */
   --ready-fg: #065f46;
@@ -81,33 +79,33 @@
   color-scheme: dark;
 
   /* Legacy */
-  --background: #090d16;
-  --foreground: #f8fafc;
-  --card-bg: #111827;
-  --card-border: #1f2937;
-  --primary: #6366f1;
-  --primary-hover: #4f46e5;
-  --text-muted: #94a3b8;
-  --nav-bg: rgba(9, 13, 22, 0.85);
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --card-bg: #111111;
+  --card-border: #2a2a2a;
+  --primary: #ededed;
+  --primary-hover: #d4d4d4;
+  --text-muted: #a1a1a1;
+  --nav-bg: rgba(10, 10, 10, 0.85);
 
   /* Brand roles */
-  --primary-solid: #4f46e5;
-  --primary-solid-hover: #4338ca;
-  --on-primary: #ffffff;
-  --accent-text: #818cf8;
+  --primary-solid: #ededed;
+  --primary-solid-hover: #d4d4d4;
+  --on-primary: #0a0a0a;
+  --accent-text: #52a8ff;
 
   /* Surfaces and elevation */
   --surface: var(--background);
   --surface-sunken: var(--card-bg);
-  --surface-raised: #1f2937;
+  --surface-raised: #1a1a1a;
   --border-subtle: var(--card-border);
-  --border-strong: #7c8aa0;
+  --border-strong: #7a7a7a;
   --overlay: rgba(0, 0, 0, 0.6);
   --elevation-raised: 0 1px 2px rgba(0, 0, 0, 0.4);
   --elevation-overlay: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
 
   /* Focus */
-  --focus-ring: #818cf8;
+  --focus-ring: #52a8ff;
 
   /* Semantic status */
   --success-fg: #86efac;
@@ -124,9 +122,9 @@
   --info-fg: #93c5fd;
   --info-bg: #172554;
   --info-border: #3b82f6;
-  --neutral-fg: #cbd5e1;
-  --neutral-bg: #1e293b;
-  --neutral-border: #94a3b8;
+  --neutral-fg: #d4d4d4;
+  --neutral-bg: #262626;
+  --neutral-border: #a3a3a3;
 
   /* Readiness categories */
   --ready-fg: #6ee7b7;
