@@ -45,6 +45,7 @@ const nextConfig: NextConfig = {
     // §14.1.1). The default 1 MB limit counts the multipart overhead too, so allow 3 MB. The
     // import parser still rejects files over 2 MB.
     serverActions: { bodySizeLimit: "3mb" },
+    ...(process.env.RENDER ? { cpus: 2 } : {}),
   },
 };
 
