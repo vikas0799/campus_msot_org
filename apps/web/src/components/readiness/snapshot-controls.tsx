@@ -35,6 +35,7 @@ export function SnapshotControls({ snapshots }: SnapshotControlsProps) {
       <form
         onSubmit={(event) => {
           event.preventDefault();
+          if (pending) return;
           startTransition(async () => {
             const result = await createSnapshot({ label, note: note.trim() || null });
             setMessage(

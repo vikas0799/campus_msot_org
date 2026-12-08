@@ -30,6 +30,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  // Content may run under notches and home bars; globals.css pads for the safe areas.
+  viewportFit: "cover",
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

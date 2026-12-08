@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import type { OpportunityFields } from "@campus-msot/core/opportunities";
 
@@ -12,6 +12,8 @@ import {
   updateOpportunity,
   type OpportunityActionResult,
 } from "@/lib/opportunity-actions";
+
+const UNDO_MS = 8000;
 
 export interface OpportunityEditorInitial {
   readonly id: string;
@@ -114,9 +116,15 @@ export function OpportunityEditor({
 }: OpportunityEditorProps) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
+  // Blocks a second submit (double tap, Enter twice) before the button re-renders as busy.
+  const saving = useRef(false);
   const [message, setMessage] = useState("");
   const [all, setAll] = useState(initial?.targetsAll ?? false);
   const [status, setStatus] = useState(initial?.publishStatus ?? "draft");
+  // Delete waits UNDO_MS so it can be undone; leaving the page sends it straight away.
+  const [deleting, setDeleting] = useState(false);
+  const deleteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const undoButton = useRef<HTMLButtonElement>(null);
   const editable =
     !initial ||
     zone === "hq" ||
@@ -135,6 +143,8 @@ export function OpportunityEditor({
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!editable) return;
+    if (saving.current) return;
+    saving.current = true;
     setBusy(true);
     setMessage("");
     try {
@@ -168,6 +178,7 @@ export function OpportunityEditor({
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Save failed.");
     } finally {
+      saving.current = false;
       setBusy(false);
     }
   }
@@ -182,17 +193,42 @@ export function OpportunityEditor({
       setBusy(false);
     }
   }
-  async function remove() {
-    if (!initial || !window.confirm("Delete this listing?")) return;
+  async function sendDelete() {
+    if (!initial) return;
+    deleteTimer.current = null;
     setBusy(true);
     try {
       const result = await deleteOpportunity({ id: initial.id });
       if (result.ok) router.push(base);
+      else setDeleting(false);
       report(result, "Listing deleted.");
     } finally {
       setBusy(false);
     }
   }
+  function remove() {
+    if (!initial) return;
+    setMessage("");
+    setDeleting(true);
+    deleteTimer.current = setTimeout(() => void sendDelete(), UNDO_MS);
+  }
+  function undoDelete() {
+    if (deleteTimer.current) clearTimeout(deleteTimer.current);
+    deleteTimer.current = null;
+    setDeleting(false);
+    setMessage("Delete cancelled.");
+  }
+  useEffect(() => {
+    if (deleting) undoButton.current?.focus();
+  }, [deleting]);
+  useEffect(
+    () => () => {
+      if (!deleteTimer.current || !initial) return;
+      clearTimeout(deleteTimer.current);
+      void deleteOpportunity({ id: initial.id });
+    },
+    [initial],
+  );
   const textField = (name: keyof OpportunityFields, label: string, required = false) => (
     <label className={labelClass} key={name}>
       {label}
@@ -451,13 +487,29 @@ export function OpportunityEditor({
           <button
             type="button"
             className="rounded-md border px-4 py-2"
-            disabled={busy}
-            onClick={() => void remove()}
+            disabled={busy || deleting}
+            onClick={remove}
           >
             Delete
           </button>
         </div>
       )}
+      {deleting ? (
+        <div
+          role="status"
+          className="flex flex-wrap items-center gap-3 rounded-card border border-border-strong bg-surface-sunken p-3"
+        >
+          <p>This listing will be deleted in a few seconds.</p>
+          <button
+            ref={undoButton}
+            type="button"
+            className="min-h-11 rounded-md border border-border-strong px-4 py-2 font-medium sm:min-h-0"
+            onClick={undoDelete}
+          >
+            Undo
+          </button>
+        </div>
+      ) : null}
       {message && <p role="status">{message}</p>}
     </div>
   );

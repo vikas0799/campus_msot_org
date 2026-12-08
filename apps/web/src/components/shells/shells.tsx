@@ -162,7 +162,7 @@ export function MemberShell({
       <Main
         className={cn(
           "mx-auto w-full max-w-[1280px] px-4 py-6",
-          tabs.length > 0 && "pb-24 sm:pb-6",
+          tabs.length > 0 && "pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-6",
         )}
       >
         {children}
@@ -170,7 +170,7 @@ export function MemberShell({
       {tabs.length > 0 ? (
         <nav
           aria-label="Portal tabs"
-          className="fixed inset-x-0 bottom-0 z-30 border-t border-border-subtle bg-surface-raised sm:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-border-subtle bg-surface-raised pb-[env(safe-area-inset-bottom)] sm:hidden"
         >
           <ul
             className="grid"

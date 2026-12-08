@@ -89,14 +89,14 @@ export function Toaster({ children }: { children: ReactNode }) {
               </div>
               <ToastPrimitive.Close
                 aria-label="Dismiss notification"
-                className="absolute top-3 right-3 inline-flex size-7 items-center justify-center rounded-control text-text-muted hover:bg-surface-sunken hover:text-foreground"
+                className="absolute top-3 right-3 inline-flex size-7 items-center justify-center rounded-control text-text-muted hover:bg-surface-sunken hover:text-foreground pointer-coarse:after:absolute pointer-coarse:after:-inset-2 pointer-coarse:after:content-['']"
               >
                 <XIcon />
               </ToastPrimitive.Close>
             </ToastPrimitive.Root>
           );
         })}
-        <ToastPrimitive.Viewport className="fixed right-0 bottom-0 z-[60] flex w-full max-w-sm flex-col gap-2 p-4 outline-none" />
+        <ToastPrimitive.Viewport className="fixed right-0 bottom-0 z-[60] flex w-full max-w-sm flex-col gap-2 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] outline-none" />
       </ToastPrimitive.Provider>
     </ToastContext.Provider>
   );

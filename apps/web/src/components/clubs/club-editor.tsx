@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 
 import {
   CLUB_CATEGORIES,
@@ -83,6 +83,8 @@ export function ClubEditor({
 }: ClubEditorProps) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
+  // Blocks a second submit (double tap, Enter twice) before the button re-renders as busy.
+  const saving = useRef(false);
   const [message, setMessage] = useState("");
   const [slugValue, setSlugValue] = useState(initial?.fields.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(Boolean(initial));
@@ -106,6 +108,8 @@ export function ClubEditor({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (saving.current) return;
+    saving.current = true;
     setBusy(true);
     setMessage("");
     try {
@@ -140,6 +144,7 @@ export function ClubEditor({
         router.refresh();
       }
     } finally {
+      saving.current = false;
       setBusy(false);
     }
   }

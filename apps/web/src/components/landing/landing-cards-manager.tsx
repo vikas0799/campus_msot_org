@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 
 import type { LandingCardFields } from "@campus-msot/core/landing/input";
 
@@ -173,11 +173,15 @@ function ExistingCardForm({ card }: { readonly card: LandingCardRecord }) {
 export function LandingCardsManager({ cards }: LandingCardsManagerProps) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
+  // Blocks a second submit (double tap, Enter twice) before the button re-renders as busy.
+  const saving = useRef(false);
   const [message, setMessage] = useState("");
 
   async function handleCreate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formEl = event.currentTarget;
+    if (saving.current) return;
+    saving.current = true;
     setBusy(true);
     setMessage("");
     try {
@@ -191,6 +195,7 @@ export function LandingCardsManager({ cards }: LandingCardsManagerProps) {
       setMessage("Landing card added.");
       router.refresh();
     } finally {
+      saving.current = false;
       setBusy(false);
     }
   }
