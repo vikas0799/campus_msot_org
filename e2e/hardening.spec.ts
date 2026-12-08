@@ -109,6 +109,13 @@ function pathFor(route: RouteManifestEntry, role?: QaRole): string {
   if (file.includes("work/[id]"))
     return `/app/me/work/${role === "president" ? fixture.presidentWorkId : fixture.workId}`;
   if (file.includes("students/[slug]")) return `/app/students/${fixture.profileSlug}`;
+  if (file.includes("products/[slug]"))
+    return route.samplePath.replace(
+      /demo-product-1a2b/,
+      role === "president" ? fixture.presidentProductSlug : fixture.productSlug,
+    );
+  if (file.includes("products/[id]"))
+    return route.samplePath.replace(/\/[^/]+$/, `/${fixture.productId}`);
   if (route.key === "route.auth.activate_verify")
     return `/activate/verify?token=${fixture.activation}`;
   if (route.key === "route.auth.set_password") return `/set-password?token=${fixture.setToken}`;
