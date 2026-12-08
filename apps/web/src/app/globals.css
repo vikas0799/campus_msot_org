@@ -265,6 +265,15 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+    /* Clear of notches in landscape (viewport-fit=cover). */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+
+  /* No single word left alone on the last line of a heading. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
   /* Tabular numerals wherever numbers are compared (plan.md §15.1); also the `tabular-nums` utility. */

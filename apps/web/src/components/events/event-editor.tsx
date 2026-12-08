@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 
 import {
   EVENT_CATEGORIES,
@@ -74,6 +74,8 @@ function slugifyTitle(title: string): string {
 export function EventEditor({ zone, campusName, campusId, campuses, initial }: EventEditorProps) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
+  // Blocks a second submit (double tap, Enter twice) before the button re-renders as busy.
+  const saving = useRef(false);
   const [message, setMessage] = useState("");
   const [slugValue, setSlugValue] = useState(initial?.fields.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(Boolean(initial));
@@ -95,6 +97,8 @@ export function EventEditor({ zone, campusName, campusId, campuses, initial }: E
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (saving.current) return;
+    saving.current = true;
     setBusy(true);
     setMessage("");
     try {
@@ -136,6 +140,7 @@ export function EventEditor({ zone, campusName, campusId, campuses, initial }: E
         router.refresh();
       }
     } finally {
+      saving.current = false;
       setBusy(false);
     }
   }

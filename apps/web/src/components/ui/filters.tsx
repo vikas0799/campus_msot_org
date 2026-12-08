@@ -42,7 +42,7 @@ export function AppliedFilterChips({
               type="button"
               onClick={filter.onRemove}
               aria-label={`Remove filter ${filter.label}`}
-              className="inline-flex items-center gap-1 rounded-full border border-border-strong bg-surface px-2.5 py-0.5 text-sm text-foreground hover:bg-surface-sunken"
+              className="relative inline-flex items-center gap-1 rounded-full border border-border-strong bg-surface px-2.5 py-0.5 text-sm text-foreground hover:bg-surface-sunken pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-2.5 pointer-coarse:after:content-['']"
             >
               {filter.label}
               <XIcon className="size-3.5" />

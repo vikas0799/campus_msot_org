@@ -52,7 +52,7 @@ function CloseButton({ className }: { readonly className?: string }) {
     <Dialog.Close
       aria-label="Close"
       className={cn(
-        "inline-flex size-8 shrink-0 items-center justify-center rounded-control text-text-muted hover:bg-surface-sunken hover:text-foreground",
+        "inline-flex size-8 shrink-0 items-center justify-center rounded-control text-text-muted hover:bg-surface-sunken hover:text-foreground pointer-coarse:after:absolute pointer-coarse:after:-inset-1.5 pointer-coarse:after:content-['']",
         className ?? "absolute top-3 right-3",
       )}
     >
@@ -119,9 +119,11 @@ export function Modal({
 }
 
 const DRAWER_SIDES = {
-  right: "inset-y-0 right-0 h-dvh w-[min(24rem,100vw)] border-l",
-  left: "inset-y-0 left-0 h-dvh w-[min(20rem,100vw)] border-r",
-  bottom: "inset-x-0 bottom-0 max-h-[85dvh] w-full rounded-t-card border-t",
+  right:
+    "inset-y-0 right-0 h-dvh w-[min(24rem,100vw)] border-l pb-[max(1.25rem,env(safe-area-inset-bottom))]",
+  left: "inset-y-0 left-0 h-dvh w-[min(20rem,100vw)] border-r pb-[max(1.25rem,env(safe-area-inset-bottom))]",
+  bottom:
+    "inset-x-0 bottom-0 max-h-[85dvh] w-full rounded-t-card border-t pb-[max(1.25rem,env(safe-area-inset-bottom))]",
 } as const;
 
 export interface DrawerProps extends DialogBaseProps {
