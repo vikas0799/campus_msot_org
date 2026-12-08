@@ -61,7 +61,7 @@ function wrapHtmlEmail(title: string, bodyHtml: string): string {
     "</head>",
     '<body style="margin:0;padding:24px;background-color:#fafafa;color:#0a0a0a;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;">',
     '<div style="max-width:560px;margin:0 auto;background-color:#ffffff;border:1px solid #e8e8e8;border-radius:10px;padding:24px;">',
-    '<p style="margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#171717;">Campus MSOT</p>',
+    '<p style="margin:0 0 12px;font-size:14px;font-weight:600;color:#171717;">Campus MSOT</p>',
     bodyHtml,
     '<hr style="margin:24px 0 16px;border:none;border-top:1px solid #e8e8e8;" />',
     '<p style="margin:0;font-size:12px;color:#636363;">Campus MSOT · Mirai School of Technology</p>',
