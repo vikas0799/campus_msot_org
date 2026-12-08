@@ -27,7 +27,7 @@ export default async function HqProductsPage({
           View only. Students add products; presidents moderate them.
         </p>
       </header>
-      <ProductFilterForm action="/hq/products" values={params} campuses={campuses} />
+      <ProductFilterForm values={params} campuses={campuses} />
       <ProductGrid
         products={products}
         imageUrls={imageUrls}

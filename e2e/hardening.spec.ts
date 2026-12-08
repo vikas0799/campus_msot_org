@@ -477,34 +477,34 @@ test("keyboard: SGPA grid Tab, invalid value and review dialog", async ({ page }
   await expect(page.getByRole("button", { name: "Review changes", exact: true })).toBeFocused();
 });
 
-test("keyboard: rankings metric and filter submission", async ({ page }) => {
+test("keyboard: rankings metric applies straight away", async ({ page }) => {
   await login(page, "hq");
   await page.goto("/hq/rankings/codeforces");
   await tabTo(page, page.getByLabel(/^Ranking metric/));
   await page.keyboard.press("m");
-  await expect(page.getByLabel(/^Ranking metric/)).toHaveValue("maxRating");
-  await tabTo(page, page.getByRole("button", { name: "Apply filters", exact: true }));
-  await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/sort=maxRating/);
+  await expect(page.getByLabel(/^Ranking metric/)).toHaveValue("maxRating");
 });
 
-test("keyboard: opportunity filters open, apply, reopen and close", async ({ page }) => {
+test("keyboard: opportunity search and filters drawer", async ({ page }) => {
   await login(page, "member");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/app/opportunities");
-  const filters = page.locator("summary").filter({ hasText: /^Filters$/ });
-  await tabTo(page, filters);
-  await page.keyboard.press("Enter");
-  await tabTo(page, page.getByLabel(/^Keyword(?:\s*\(required\))?$/));
+  const keyword = page.getByLabel("Keyword", { exact: true });
+  await tabTo(page, keyword);
   await page.keyboard.insertText("DEMO QA");
-  await tabTo(page, page.getByRole("button", { name: "Apply filters", exact: true }));
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/keyword=DEMO/);
+  await expect(keyword).toHaveValue("DEMO QA");
+  const filters = page.getByRole("button", { name: /^Filters/ });
   await tabTo(page, filters);
   await page.keyboard.press("Enter");
-  await expect(page.getByLabel(/^Keyword(?:\s*\(required\))?$/)).toHaveValue("DEMO QA");
-  await page.keyboard.press("Enter");
-  await expect(page.getByLabel(/^Keyword(?:\s*\(required\))?$/)).not.toBeVisible();
+  const drawer = page.getByRole("dialog", { name: "Filters" });
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByLabel("Closing soon", { exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(drawer).toHaveCount(0);
+  await expect(filters).toBeFocused();
 });
 
 test("axe: enrolled MFA setup and genuine sign-in challenge in both methods", async ({

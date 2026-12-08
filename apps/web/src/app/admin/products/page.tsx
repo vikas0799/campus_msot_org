@@ -110,9 +110,7 @@ export default async function AdminProductsPage({
           My campus
         </Link>
       </nav>
-      {mine ? null : (
-        <ProductFilterForm action="/admin/products" values={params} campuses={campuses} />
-      )}
+      {mine ? null : <ProductFilterForm values={params} campuses={campuses} />}
       <ProductGrid
         products={products}
         imageUrls={imageUrls}

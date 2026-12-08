@@ -69,12 +69,7 @@ export default async function ProductsPage({
           My products
         </Link>
       </nav>
-      <ProductFilterForm
-        action="/app/products"
-        values={params}
-        campuses={campuses}
-        extra={mine ? <input type="hidden" name="mine" value="1" /> : null}
-      />
+      <ProductFilterForm values={params} campuses={campuses} keepOnClear={["mine"]} />
       <ProductGrid
         products={products}
         imageUrls={imageUrls}
