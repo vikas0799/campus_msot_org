@@ -30,7 +30,7 @@ const PLATFORM_LABELS: Readonly<Record<MemberCodingCard["platform"], string>> = 
 const OSS_LIMITATIONS =
   "Counts include public repositories only. Private contributions are not visible to us.";
 
-const cardClass = "min-w-0 rounded-2xl border border-border-subtle bg-card-bg p-5 sm:p-6";
+const cardClass = "min-w-0 rounded-card border border-border-subtle bg-card-bg p-5 sm:p-6";
 const statBoxClass = "rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5";
 const capsuleClass =
   "rounded-full border border-border-subtle bg-surface px-3 py-1 text-xs font-medium";
@@ -131,7 +131,7 @@ export function StudentProfileView({ profile, asModal = false }: StudentProfileV
             Back to student directory
           </Link>
           <header className="space-y-1">
-            <p className="text-sm text-text-muted">Member Profile</p>
+            <p className="text-sm text-text-muted">Member profile</p>
             <h1 className="text-2xl font-semibold">{profile.fullName ?? "Student profile"}</h1>
             {subtitle ? <p className="text-sm text-text-muted">{subtitle}</p> : null}
           </header>
@@ -145,7 +145,7 @@ export function StudentProfileView({ profile, asModal = false }: StudentProfileV
               You are viewing the members view of your profile. Update details or manage resume
               sharing in{" "}
               <Link href="/app/me/profile" className="font-medium underline">
-                Edit Profile
+                Edit profile
               </Link>
               .
             </span>
@@ -177,7 +177,7 @@ export function StudentProfileView({ profile, asModal = false }: StudentProfileV
         </p>
         {about.skills.length > 0 ? (
           <div className="mt-4">
-            <h3 className="text-xs font-medium tracking-wide text-text-muted uppercase">Skills</h3>
+            <h3 className="text-sm font-medium text-text-muted">Skills</h3>
             <ul className="mt-2 flex flex-wrap gap-2" aria-label="Skills">
               {about.skills.map((skill) => (
                 <li key={skill} className={capsuleClass}>
@@ -434,7 +434,7 @@ export function StudentProfileView({ profile, asModal = false }: StudentProfileV
             </Link>
           ) : (
             <Link href="/app/open-source" className="text-accent-text underline">
-              Open Source Tracker
+              Open Source tracker
             </Link>
           )}
           {openSource.profileUrl ? (

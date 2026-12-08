@@ -210,7 +210,7 @@ export function LandingCardsManager({ cards }: LandingCardsManagerProps) {
         <div className="grid gap-3 md:grid-cols-2">
           <label className={labelClass}>
             <span>Title</span>
-            <input className={inputClass} name="title" required placeholder="e.g. Public Events" />
+            <input className={inputClass} name="title" required placeholder="e.g. Public events" />
           </label>
           <label className={labelClass}>
             <span>Link (internal path or HTTPS URL)</span>

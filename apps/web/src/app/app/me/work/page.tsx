@@ -11,7 +11,7 @@ import { WORK_KINDS, WORK_STATUSES, isWorkKind } from "@/lib/work-fields";
 import { loadOwnWork } from "@/lib/work-page";
 import { checkMemberZoneAccess } from "@/lib/zone-guards";
 
-export const metadata: Metadata = { title: "My Work", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "My work", robots: { index: false, follow: false } };
 // No approval step: submitted work is published (and counted) straight away.
 const groups = [
   { label: "Published", statuses: ["verified", "pending", "correction_pending"] },
@@ -46,7 +46,7 @@ async function WorkList({
     <div className="flex min-w-0 flex-col gap-6">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">My Work</h1>
+          <h1 className="text-2xl font-semibold">My work</h1>
           <p className="text-text-muted">
             Add your projects, achievements and certificates. Published work counts straight away.
           </p>

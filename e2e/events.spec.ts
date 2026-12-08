@@ -232,7 +232,7 @@ test("events: HQ view-only, public events, speaker consent, campus isolation, /a
     await page.context().clearCookies();
     await page.goto("/events");
     await expect(page).toHaveURL(/\/events$/);
-    await expect(page.getByRole("heading", { name: "Public Events" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Public events" })).toBeVisible();
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
     await expect(page.getByRole("link", { name: `DEMO Public Webinar ${tag}` })).toBeVisible();
     await expect(page.getByRole("link", { name: `DEMO Open Contest ${tag}` })).toBeVisible();

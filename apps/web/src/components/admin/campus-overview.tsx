@@ -80,9 +80,9 @@ export function CampusOverviewView({ data, campusName, zone, followupRows }: Cam
   return (
     <div className="flex min-w-0 flex-col gap-8" data-campus-overview={data.campusId}>
       <header className="space-y-1">
-        <p className="text-sm text-text-muted">
-          {zone === "hq" ? "Mirai HQ · Read-only campus view" : "Campus Admin Console"}
-        </p>
+        {zone === "hq" ? (
+          <p className="text-sm text-text-muted">Mirai HQ · Read-only campus view</p>
+        ) : null}
         <h1 className="text-2xl font-semibold">{campusName}</h1>
         <p className="text-text-muted">Campus overview</p>
       </header>

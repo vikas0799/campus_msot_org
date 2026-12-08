@@ -42,7 +42,7 @@ export function WorkControls({
       </div>
       {confirmDelete ? (
         <div className="flex flex-col gap-2 rounded-card border border-danger-border p-4">
-          <p>Delete this submission? It will be removed from My Work.</p>
+          <p>Delete this submission? It will be removed from My work.</p>
           <SubmitButton variant="danger" name="intent" value="delete">
             Confirm delete
           </SubmitButton>

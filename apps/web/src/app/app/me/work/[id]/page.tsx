@@ -39,7 +39,7 @@ export default async function WorkDetailPage({ params, searchParams }: WorkDetai
   return (
     <div className="flex min-w-0 flex-col gap-5">
       <Link className="text-accent-text underline" href="/app/me/work">
-        Back to My Work
+        Back to My work
       </Link>
       <header>
         <p className="text-sm text-text-muted">

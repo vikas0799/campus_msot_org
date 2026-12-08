@@ -12,8 +12,8 @@ export async function editProfileAndVerify(
   testInfo: TestInfo,
   input: ProfileFlowInput,
 ): Promise<void> {
-  await page.getByRole("link", { name: /^Edit Profile/ }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Edit Profile" })).toBeVisible();
+  await page.getByRole("link", { name: /^Edit profile/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Edit profile" })).toBeVisible();
   for (const label of [
     "Roll number",
     "Campus",
@@ -93,7 +93,7 @@ export async function editProfileAndVerify(
       ),
   ).toEqual([]);
   await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(page.getByRole("heading", { level: 1, name: "Edit Profile" })).toBeInViewport();
+  await expect(page.getByRole("heading", { level: 1, name: "Edit profile" })).toBeInViewport();
   await page.screenshot({ path: testInfo.outputPath("edit-profile.png"), fullPage: true });
   const codeforces = page.getByTestId("codeforces-card");
   await expect(codeforces.getByRole("link")).toHaveAttribute(

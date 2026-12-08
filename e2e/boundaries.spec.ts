@@ -305,7 +305,7 @@ test.describe("Phase 5 route boundaries, public pages, headers, and zone guards"
       await fixture.enableTwoFactor();
       await page.goto("/hq");
       await expect(
-        page.getByRole("heading", { level: 1, name: "Global Administration" }),
+        page.getByRole("heading", { level: 1, name: "Global administration" }),
       ).toBeVisible();
     } finally {
       await fixture.cleanup();

@@ -16,10 +16,9 @@ export default function NotFound() {
       id="main-content"
       className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-4 px-6 py-16"
     >
-      <p className="text-sm font-medium tracking-wide text-accent-text uppercase">404</p>
       <h1 className="text-3xl font-semibold">Page not found</h1>
       <p className="text-text-muted">
-        The page you asked for does not exist, or it is not available yet.
+        The page you asked for does not exist, or it is not available yet (error 404).
       </p>
       <Link href="/" className={buttonClasses("secondary", "md", "self-start")}>
         Go to the home page

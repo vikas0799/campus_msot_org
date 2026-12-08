@@ -9,7 +9,7 @@ import { loadDirectoryPage, type DirectorySearchParams } from "@/lib/directory-p
 import { checkMemberZoneAccess } from "@/lib/zone-guards";
 
 export const metadata: Metadata = {
-  title: "Student Directory",
+  title: "Student directory",
   robots: { index: false, follow: false },
 };
 

@@ -202,7 +202,7 @@ export function ExportNotifications() {
             }}
             className="text-accent-text underline"
           >
-            {notice.title} — download
+            Download {notice.title}
           </a>
         </p>
       ))}

@@ -127,7 +127,7 @@ export function AnalyticsChart({ title, rows }: ChartProps) {
             ))}
           </div>
           <details>
-            <summary className="cursor-pointer underline">{title} — figures</summary>
+            <summary className="cursor-pointer underline">{title} figures</summary>
             <div className="max-h-80 overflow-auto">
               <table className="w-full text-left text-sm">
                 <caption className="sr-only">{title}</caption>

@@ -9,7 +9,7 @@ import { enforceSuperAdminMfaSetup } from "@/lib/auth";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "President Blogs",
+  title: "President blogs",
   description: "Posts from the Tech Club presidents of every Mirai campus.",
 };
 
@@ -21,10 +21,7 @@ export default async function CampusBlogsPage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-8 py-6">
       <header className="space-y-2">
-        <p className="text-sm font-medium tracking-wide text-accent-text uppercase">
-          Mirai School of Technology
-        </p>
-        <h1 className="text-3xl font-semibold">President Blogs</h1>
+        <h1 className="text-3xl font-semibold">President blogs</h1>
         <p className="max-w-prose text-sm text-text-muted">
           Written by the Tech Club president of each campus.{" "}
           <Link className="text-accent-text underline" href="/blogs">

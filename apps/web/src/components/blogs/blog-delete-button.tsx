@@ -41,12 +41,12 @@ export function BlogDeleteButton({ postId }: BlogDeleteButtonProps) {
       <ConfirmDialog
         trigger={
           <Button type="button" variant="danger" size="sm">
-            Delete Post
+            Delete post
           </Button>
         }
         title="Delete blog post"
         description="Delete this post for policy/content violation?"
-        confirmLabel="Delete Post"
+        confirmLabel="Delete post"
         tone="danger"
         onConfirm={handleDelete}
       />

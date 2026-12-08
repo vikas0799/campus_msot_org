@@ -11,7 +11,7 @@ import { PermissionDenied } from "@/components/ui/feedback";
 import { checkHqZoneAccess } from "@/lib/zone-guards";
 
 export const metadata: Metadata = {
-  title: "Landing Cards · Mirai HQ",
+  title: "Landing cards · Mirai HQ",
   robots: { index: false, follow: false },
 };
 
@@ -40,7 +40,7 @@ export default async function HqLandingSettingsPage() {
           ← Back to Settings
         </Link>
         <p className="mt-2 text-sm text-text-muted">Mirai HQ · Public home</p>
-        <h1 className="text-2xl font-semibold">Landing Cards</h1>
+        <h1 className="text-2xl font-semibold">Landing cards</h1>
         <p className="text-sm text-text-muted">
           Manage the cards displayed on the public Campus MSOT landing page. Links accept internal
           paths or HTTPS URLs; optional images require HTTPS URLs.

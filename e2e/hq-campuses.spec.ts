@@ -32,7 +32,7 @@ test.describe("HQ campus structure (Prompt 7.2)", () => {
     const sa = await signInSuperAdmin(page, db, env.BETTER_AUTH_SECRET!, testInfo.project.name);
     try {
       await expect(
-        page.getByRole("heading", { level: 1, name: "Global Administration" }),
+        page.getByRole("heading", { level: 1, name: "Global administration" }),
       ).toBeVisible();
       // On narrow screens the zone nav sits behind the menu button.
       const menu = page.getByRole("button", { name: "Open menu" });

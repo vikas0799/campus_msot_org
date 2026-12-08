@@ -11,7 +11,7 @@ export default function StudentDirectoryError({
   return (
     <ErrorState
       title="Could not load student directory"
-      description="Something went wrong while loading students. Please try again."
+      description="Students didn't load. Try again in a moment."
       onRetry={reset}
     />
   );

@@ -204,7 +204,7 @@ export function StudentDetailViewShell({
       {mode === "admin" ? (
         <>
           <section className="rounded-card border border-border-subtle bg-card-bg p-5">
-            <h2 className="mb-3 text-lg font-semibold">Edit Roster Fields</h2>
+            <h2 className="mb-3 text-lg font-semibold">Edit roster fields</h2>
             <EditStudentForm
               mode={mode}
               detail={detail}
@@ -226,7 +226,7 @@ export function StudentDetailViewShell({
 
           {detail.student.status === "invited" || detail.student.status === "active" ? (
             <section className="rounded-card border border-border-subtle bg-card-bg p-5">
-              <h2 className="mb-3 text-lg font-semibold">Deactivate Student</h2>
+              <h2 className="mb-3 text-lg font-semibold">Deactivate student</h2>
               <DeactivateStudentForm
                 mode={mode}
                 studentId={detail.student.id}
@@ -238,7 +238,7 @@ export function StudentDetailViewShell({
 
           {detail.student.status === "inactive" ? (
             <section className="rounded-card border border-border-subtle bg-card-bg p-5">
-              <h2 className="mb-3 text-lg font-semibold">Reactivate Student</h2>
+              <h2 className="mb-3 text-lg font-semibold">Reactivate student</h2>
               <ReactivateStudentForm mode={mode} studentId={detail.student.id} />
             </section>
           ) : null}
@@ -263,7 +263,7 @@ export function StudentDetailViewShell({
       ) : null}
 
       <section className="rounded-card border border-border-subtle bg-card-bg p-5">
-        <h2 className="mb-3 text-lg font-semibold">Enrolment History</h2>
+        <h2 className="mb-3 text-lg font-semibold">Enrolment history</h2>
         {detail.enrolments.length === 0 ? (
           <p className="text-sm text-text-muted">No enrolment records yet.</p>
         ) : (

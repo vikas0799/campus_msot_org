@@ -166,7 +166,7 @@ test("OSS separate counts, cohort scope, detail, admin reason, HQ policy and sco
     await expect(page).toHaveURL(/\/app$/);
     await page.goto("/app/open-source");
     await expect(
-      page.getByRole("heading", { name: "Open Source Tracker", exact: true }),
+      page.getByRole("heading", { name: "Open Source tracker", exact: true }),
     ).toBeVisible();
     await expect(page.getByLabel("Ranking metric")).toHaveValue("merged");
     await expect(page.getByTestId("oss-scope")).toHaveText("Scope: Your cohort");

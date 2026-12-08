@@ -21,8 +21,8 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
     <html lang="en">
       <body className="min-h-dvh antialiased">
         <main className="mx-auto flex max-w-2xl flex-col gap-4 px-6 py-16" role="alert">
-          <h1 className="text-3xl font-semibold">Something went wrong</h1>
-          <p className="text-text-muted">Campus MSOT could not load. Please try again.</p>
+          <h1 className="text-3xl font-semibold">Campus MSOT didn&apos;t load</h1>
+          <p className="text-text-muted">The server hit an error. Try again in a moment.</p>
           <button
             type="button"
             onClick={() => {

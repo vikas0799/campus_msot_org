@@ -4,7 +4,7 @@ import { OssHandleContent } from "@/components/oss/page-content";
 import { checkHqZoneAccess } from "@/lib/zone-guards";
 
 export const metadata: Metadata = {
-  title: "Open Source Detail",
+  title: "Open Source detail",
   robots: { index: false, follow: false },
 };
 export default async function Page({ params }: { readonly params: Promise<{ handle: string }> }) {

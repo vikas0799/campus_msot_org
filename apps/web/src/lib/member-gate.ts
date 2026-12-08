@@ -7,7 +7,7 @@ import { can, ProfileIncompleteError, type AuthenticatedViewer } from "@campus-m
  * - Not an active verified student → `deny` (permission page).
  * - Profile incomplete → every `/app` page except onboarding and settings redirects to
  *   `/app/onboarding`.
- * - Profile complete → `/app/onboarding` redirects to `/app` (edits happen in Edit Profile).
+ * - Profile complete → `/app/onboarding` redirects to `/app` (edits happen in Edit profile).
  *
  * `/practice` and the public pages are outside `/app` and never reach this gate (AC-AUTH-05).
  */

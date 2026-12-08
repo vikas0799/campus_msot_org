@@ -25,7 +25,7 @@ export default async function NewWorkPage({
   return (
     <div className="flex min-w-0 flex-col gap-5">
       <Link className="text-accent-text underline" href="/app/me/work">
-        Back to My Work
+        Back to My work
       </Link>
       <h1 className="text-2xl font-semibold">Add {WORK_KINDS[kind].toLowerCase()}</h1>
       <nav aria-label="Choose work kind" className="flex flex-wrap gap-3">

@@ -41,13 +41,10 @@ export default async function PublicEventsPage({
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-8 py-6">
       <header className="space-y-2">
-        <p className="text-sm font-medium tracking-wide text-accent-text uppercase">
-          Mirai School of Technology
-        </p>
-        <h1 className="text-3xl font-semibold">Public Events</h1>
+        <h1 className="text-3xl font-semibold">Public events</h1>
         <p className="max-w-prose text-sm text-text-muted">
           Open webinars, contests, and public programmes. Campus-only events are available to
-          signed-in students inside the Member Portal.
+          signed-in students inside the Member portal.
         </p>
       </header>
 
