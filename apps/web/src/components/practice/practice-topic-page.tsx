@@ -61,10 +61,8 @@ export function PracticeTopicPreview({
             {topic.description}
           </p>
         </div>
-        <aside className="border-t border-white/20 pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-5">
-          <p className={`${styles.heroEyebrow} text-xs font-semibold tracking-[0.12em] uppercase`}>
-            Part of this track
-          </p>
+        <aside className="border-t border-border-subtle pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-5">
+          <p className={`${styles.muted} text-sm font-medium`}>Part of this track</p>
           <p
             className={`${styles.heroPill} mt-2 inline-flex rounded-control px-3 py-2 text-sm font-semibold`}
           >
@@ -78,9 +76,7 @@ export function PracticeTopicPreview({
 
       <section aria-label="Planned lesson structure" className="space-y-5">
         <div className="max-w-2xl space-y-2">
-          <p className={`${styles.blueText} text-xs font-semibold tracking-[0.14em] uppercase`}>
-            Topic overview
-          </p>
+          <p className={`${styles.muted} text-sm font-medium`}>Topic overview</p>
           <h2 className={`${styles.ink} text-2xl font-semibold tracking-tight`}>
             A lesson structure in planning
           </h2>
@@ -91,13 +87,13 @@ export function PracticeTopicPreview({
         <ul className="grid list-none gap-3 md:grid-cols-3">
           {[
             [
-              "01",
+              "1",
               "Concept overview",
               "A clear explanation of the ideas and terminology behind this topic.",
             ],
-            ["02", "Worked examples", "Examples that help connect the concepts to practical use."],
+            ["2", "Worked examples", "Examples that help connect the concepts to practical use."],
             [
-              "03",
+              "3",
               "Practice questions",
               "Original prompts for applying the topic and explaining your approach.",
             ],
@@ -145,7 +141,7 @@ export function PracticeTopicPreview({
       </section>
 
       <p
-        className={`${styles.softPanel} ${styles.muted} rounded-control border-l-4 p-4 text-sm leading-relaxed`}
+        className={`${styles.softPanel} ${styles.muted} rounded-control border p-4 text-sm leading-relaxed`}
       >
         Lesson content, examples, and practice questions are not published yet. You are viewing a
         curriculum preview; no progress is being tracked.

@@ -23,9 +23,8 @@ export function PracticeTrackCover({
         fill
         loading={eager ? "eager" : "lazy"}
         sizes={sizes}
-        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        className="object-cover"
       />
-      <span aria-hidden="true" className={styles.coverShade} />
       <span className={styles.coverBadge}>Track outline</span>
     </span>
   );

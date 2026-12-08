@@ -53,9 +53,7 @@ export function PracticeQuestionsPreview({ tracks }: { tracks: readonly Practice
 
       <section aria-label="Subjects in the question-bank preview" className="space-y-5">
         <div className="max-w-2xl space-y-2">
-          <p className={`${styles.blueText} text-xs font-semibold tracking-[0.14em] uppercase`}>
-            Browse the outline
-          </p>
+          <p className={`${styles.muted} text-sm font-medium`}>Browse the outline</p>
           <h2
             id="question-topics-title"
             className={`${styles.ink} text-2xl font-semibold tracking-tight`}
@@ -96,7 +94,7 @@ export function PracticeQuestionsPreview({ tracks }: { tracks: readonly Practice
                       className={`${styles.blueText} inline-flex shrink-0 items-center gap-1 text-sm font-semibold`}
                     >
                       View
-                      <ChevronRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
+                      <ChevronRightIcon className="size-4" />
                     </span>
                   </span>
                 </span>
@@ -107,7 +105,7 @@ export function PracticeQuestionsPreview({ tracks }: { tracks: readonly Practice
       </section>
 
       <p
-        className={`${styles.softPanel} ${styles.muted} rounded-control border-l-4 p-4 text-sm leading-relaxed`}
+        className={`${styles.softPanel} ${styles.muted} rounded-control border p-4 text-sm leading-relaxed`}
       >
         No questions, answer keys, or attempt tracking are available in this preview.
       </p>
@@ -179,9 +177,7 @@ export function PracticeRoadmapsPreview() {
 
       <section aria-label="Role paths in planning" className="space-y-5">
         <div className="max-w-2xl space-y-2">
-          <p className={`${styles.blueText} text-xs font-semibold tracking-[0.14em] uppercase`}>
-            Learning paths
-          </p>
+          <p className={`${styles.muted} text-sm font-medium`}>Learning paths</p>
           <h2
             id="planned-roadmaps-title"
             className={`${styles.ink} text-2xl font-semibold tracking-tight`}
@@ -223,7 +219,7 @@ export function PracticeRoadmapsPreview() {
       </section>
 
       <p
-        className={`${styles.softPanel} ${styles.muted} rounded-control border-l-4 p-4 text-sm leading-relaxed`}
+        className={`${styles.softPanel} ${styles.muted} rounded-control border p-4 text-sm leading-relaxed`}
       >
         No step-by-step plans or progress tracking are published. Role names and focus areas are
         planning notes only.

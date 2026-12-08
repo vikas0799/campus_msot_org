@@ -13,7 +13,7 @@ describe("practice pages", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Prepare to explain your thinking, not just your answer.",
+        name: "Interview practice",
       }),
     ).toBeVisible();
     expect(screen.getByText("6 planned tracks")).toBeVisible();
@@ -44,7 +44,7 @@ describe("practice pages", () => {
       expect(card.querySelector("img")).toHaveAttribute("loading", "lazy");
     }
     expect(
-      screen.getByText(/original lessons and practice material are still being prepared/i),
+      screen.getByText(/original lessons and practice questions are still being written/i),
     ).toBeVisible();
     await expectNoSeriousAxeViolations(container);
   });
